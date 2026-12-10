@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mum Modelaj</title>
+<meta name="description" content="Kron ve köprü mum modelajı, adım adım 3B.">
+<meta name="theme-color" content="#211e30">
+<link rel="stylesheet" href="/ortak/tasarim.css">
+<script src="/ortak/tema.js"></script>
+<style>
+/* Renk, yazi, cerceve /ortak/tasarim.css icinden gelir; burada yalniz kimlik rengi ve yerlesim var. */
+:root { --kimlik: var(--mavi); }
+.app { display: grid; grid-template-columns: 340px 1fr; gap: 16px; padding: 16px; max-width: 1400px; margin: 0 auto; }
+.yan { display: grid; gap: 14px; align-content: start; min-width: 0; }
+h1 { font-size: 28px; }
+.grup { font: 500 var(--k1) var(--f-mono); color: var(--soluk); margin: 12px 0 6px; } .grup:first-child { margin-top: 0; }
+.disler { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; }
+.disler button { display: grid; gap: 2px; text-align: left; padding: 8px 10px; min-height: 56px; background: var(--panel); color: var(--yazi); border: 2px solid var(--cizgi); border-radius: var(--r-kucuk); cursor: pointer; font: 500 12px/1.2 var(--f); }
+.disler button b { font: 800 20px/1 var(--f); letter-spacing: -0.02em; }
+.yontem { display: grid; grid-template-columns: 1fr 1fr; margin-top: 8px; border: 2px solid var(--cizgi); border-radius: var(--r-kucuk); overflow: hidden; }
+.yontem button { font: 800 14px var(--f); min-height: 44px; background: var(--panel); color: var(--yazi); border: 0; cursor: pointer; }
+.yontem button + button { border-left: 2px solid var(--cizgi); }
+:is(.disler, .yontem) button[aria-pressed="true"] { background: var(--kimlik); color: var(--murekkep); }
+.disler button[aria-pressed="true"] { box-shadow: 3px 3px 0 var(--golge); }
+.adimlar { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; counter-reset: a -1; }
+.adimlar button { counter-increment: a; width: 100%; text-align: left; font: 500 14px/1.35 var(--f); padding: 8px 10px 8px 38px; position: relative;
+  background: var(--panel); color: var(--yazi); border: 2px solid var(--cizgi); border-radius: var(--r-kucuk); cursor: pointer; min-height: 44px; }
+.adimlar button::before { content: counter(a); position: absolute; left: 10px; top: 8px; font: 500 13px var(--f-mono); color: var(--soluk); }
+.adimlar button[aria-pressed="true"] { background: var(--kimlik); color: var(--murekkep); box-shadow: 3px 3px 0 var(--golge); }
+.adimlar button[aria-pressed="true"]::before { color: var(--murekkep); }
+.aciklama h2 { font-size: 18px; margin-bottom: 8px; }
+.aciklama h3 { font: 500 var(--k1) var(--f-mono); color: var(--soluk); margin: 10px 0 2px; letter-spacing: 0; }
+.aciklama p { margin: 0; font-size: 15px; }
+.sahne { position: relative; min-height: 560px; height: calc(100vh - 52px - 32px); overflow: hidden; }
+.sahne canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.ust, .alt { position: absolute; left: 12px; right: 12px; display: flex; gap: 8px; align-items: center; pointer-events: none; }
+.ust { top: 12px; } .alt { bottom: 12px; justify-content: center; }
+.ust > *, .alt > * { pointer-events: auto; }
+.baslik { font: 500 var(--k2) var(--f-mono); color: #f3ead6; margin-left: auto; text-align: right; }
+.renkler { font: 500 var(--k1) var(--f-mono); color: var(--soluk); display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.renkler i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; border: 1px solid var(--cizgi); }
+@media (max-width: 860px) { .app { grid-template-columns: 1fr; } .sahne { order: -1; min-height: 0; height: 58vh; } }
+</style>
+<header class="serit"><a class="ev" href="/" aria-label="Ana sayfa">eb</a><a class="site" href="./">mum-modelaj</a>
+  <nav></nav><button class="tema-dugme" onclick="tema()">tema</button></header>
+<div class="app">
+  <div class="yan">
+    <div><h1>Mum Modelaj</h1><p class="soluk" style="margin:6px 0 0">Kron ve köprü mumlaması, adım adım. Ara biçimler yaklaşıktır.</p></div>
+    <div class="panel" id="seriler"></div>
+    <div class="panel aciklama" id="aciklama" aria-live="polite" hidden></div>
+    <ol class="adimlar" id="adimlar"></ol>
+    <p class="renkler"><span><i style="background:#e6b840"></i>güdük</span><span><i style="background:#5b84d6"></i>mum</span><span><i style="background:#d9402f"></i>bağlantı</span></p>
+  </div>
+  <div class="sahne">
+    <canvas id="view" aria-label="3B model"></canvas>
+    <div class="ust secim" id="yonler"></div>
+    <div class="alt"><button class="dugme kucuk" id="geri" aria-label="Önceki adım">‹</button><span class="baslik" id="say" style="margin:0 6px"></span><button class="dugme kucuk" id="ileri" aria-label="Sonraki adım">›</button></div>
+  </div>
+</div>
+<footer class="altbilgi">Modeller: University of Dundee, School of Dentistry (CC BY). Sağ taraf köprüleri sol taraf modelinin aynasıdır.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const RENK = { et: 0xe58c91, dis: 0xede6cc, guduk: 0xe6b840, mum: 0x5b84d6, bag: 0xd9402f };
+const YON = [["Bukkal", 0, 20], ["Okluzal", 0, 80], ["Lingual", 180, 25], ["Mezial", -90, 15], ["Distal", 90, 15]];   // ad, bukkalden donus, okluzale yukselme (derece)
+const canvas = $("view"), rnd = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+rnd.setPixelRatio(Math.min(devicePixelRatio, 2));
+const sahne = new THREE.Scene(), kam = new THREE.PerspectiveCamera(30, 1, 1, 500), isik = new THREE.DirectionalLight(0xffffff, 0.75);
+sahne.add(new THREE.HemisphereLight(0xffffff, 0x55505f, 0.75), kam); kam.add(isik); isik.position.set(-0.4, 0.6, 1);
+const ctl = new THREE.OrbitControls(kam, canvas); ctl.enableDamping = true;
+const taban = new THREE.Group(), mum = new THREE.Group(); sahne.add(taban, mum);
+let M, S, buf, adim = 0, METIN = {}, yontem = "k"; const onbellek = new Map();
+
+function parca(p, saydam) {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(buf, p.pos, p.nv * 3), 3));
+  g.setIndex(new THREE.BufferAttribute(new Uint16Array(buf, p.idx, p.ni), 1)); g.computeVertexNormals();
+  const cam = saydam && p.renk === "mum";   // baglanti adimlarinda mum yari saydam: baglantinin yeri gorunsun
+  return new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: RENK[p.renk], roughness: 0.65, metalness: 0, side: THREE.DoubleSide, transparent: cam, opacity: cam ? 0.4 : 1, depthWrite: !cam }));
+}
+const bosalt = g => { for (const m of [...g.children]) { m.geometry.dispose(); m.material.dispose(); g.remove(m); } };
+
+function bak(i) {   // kamera: bukkal yonden, ark boyunca (dikey eksen cevresinde) donup okluzale dogru yukselir
+  const [, az, el] = YON[i], o = new THREE.Vector3(...S.orta), y = S.ust ? -1 : 1;
+  const d = new THREE.Vector3(...S.bak).applyAxisAngle(new THREE.Vector3(0, 1, 0), az * Math.PI / 180 * (S.ayna ? -1 : 1));
+  const e = el * Math.PI / 180; d.multiplyScalar(Math.cos(e)).add(new THREE.Vector3(0, y * Math.sin(e), 0));
+  o.y += y * 4; ctl.target.copy(o); if (el > 70) kam.up.set(-S.bak[0], 0, -S.bak[2]); else kam.up.set(0, 1, 0);   // okluzalden bakarken ust kenar lingual
+  kam.position.copy(o).addScaledVector(d, 95); ctl.update();
+  [...$("yonler").children].forEach((b, k) => b.setAttribute("aria-pressed", k === i));
+}
+
+function goster(n) {
+  adim = Math.max(0, Math.min(S.adim.length - 1, n)); const a = S.adim[adim];
+  bosalt(mum); a.parca.forEach(p => mum.add(parca(p, a.saydam)));
+  [...$("adimlar").children].forEach((li, k) => li.firstChild.setAttribute("aria-pressed", k === adim));
+  const x = METIN[a.ad], kutu = $("aciklama"); kutu.hidden = !x;   // metni olmayan adimda kutu gizlenir
+  if (x) { kutu.innerHTML = "<h2></h2><h3>Ne yapılır</h3><p></p><h3>Nasıl</h3><p></p><h3>Kontrol</h3><p></p>"; [`${adim}. ${a.ad}`, , x.ne, , x.nasil, , x.kontrol].forEach((y, k) => { if (y) kutu.children[k].textContent = y; }); }
+  $("say").textContent = `${adim} / ${S.adim.length - 1}`; $("geri").disabled = !adim; $("ileri").disabled = adim === S.adim.length - 1;
+  history.replaceState(null, "", `#${S.id}-${adim}`);
+}
+
+async function sec(id, n = 0) {
+  S = M.seri.find(s => s.id === id) || M.seri[0]; S.ayna = /^kopru_[14]/.test(S.id);
+  if (!onbellek.has(S.id)) onbellek.set(S.id, fetch(`data/${S.id}.bin`).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }));
+  const b = await onbellek.get(S.id); if (S.id !== (M.seri.find(s => s.id === id) || M.seri[0]).id) return; buf = b;
+  bosalt(taban); S.taban.forEach(p => taban.add(parca(p)));
+  $("adimlar").innerHTML = ""; S.adim.forEach((a, k) => { const li = document.createElement("li"), bt = document.createElement("button"); bt.type = "button"; bt.textContent = a.ad; bt.onclick = () => goster(k); li.append(bt); $("adimlar").append(li); });
+  const [dis, yn] = /^\d+_[ke]$/.test(S.id) ? S.id.split("_") : []; if (yn) yontem = yn;
+  document.querySelectorAll("#seriler button").forEach(x => x.setAttribute("aria-pressed", x.dataset.id ? x.dataset.id === S.id : x.dataset.dis ? x.dataset.dis === dis : !!dis && x.dataset.yontem === yontem));
+  const arka = S.id.replace(/\D+/, "").slice(1, 2) > 3 || /kopru_4/.test(S.id);
+  YON[0][0] = arka ? "Bukkal" : "Labial"; YON[1][0] = arka ? "Okluzal" : "İnsizal"; YON[2][0] = S.ust ? "Palatinal" : "Lingual";
+  [...$("yonler").children].forEach((x, k) => x.textContent = YON[k][0]);
+  bak(0); goster(n);
+}
+
+function boyut() { const w = canvas.clientWidth, h = canvas.clientHeight; rnd.setSize(w, h, false); kam.aspect = w / h; kam.updateProjectionMatrix(); }
+new ResizeObserver(boyut).observe(canvas);
+(function ciz() { requestAnimationFrame(ciz); ctl.update(); rnd.render(sahne, kam); })();
+YON.forEach((y, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = y[0]; b.onclick = () => bak(i); $("yonler").append(b); });
+$("geri").onclick = () => goster(adim - 1); $("ileri").onclick = () => goster(adim + 1);
+addEventListener("keydown", e => { if (e.key === "ArrowRight") goster(adim + 1); else if (e.key === "ArrowLeft") goster(adim - 1); });
+
+Promise.all([fetch("data/manifest.json", { cache: "no-cache" }).then(r => r.json()), fetch("data/metin.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : {}).catch(() => ({}))]).then(([m, mt]) => {
+  M = m; METIN = mt;
+  // tek kron: dis dugmeleri + yontem dugmesi (secilen yontem dis degisince korunur); kopruler ayri sirada
+  const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; };
+  const AD = ["santral kesici", "lateral kesici", "kanin", "1. küçük azı", "2. küçük azı", "1. büyük azı", "2. büyük azı"];
+  const disler = [...new Set(m.seri.filter(s => /^\d+_[ke]$/.test(s.id)).map(s => s.id.slice(0, 2)))];
+  const dk = el("div", "disler"), yk = el("div", "yontem"), kk = el("div", "secim");
+  for (const d of disler) { const b = el("button"); b.type = "button"; b.dataset.dis = d; b.append(el("b", "", d), el("span", "", `${d < 30 ? "Üst" : "Alt"} ${AD[d % 10 - 1]}`)); b.onclick = () => sec(`${d}_${yontem}`); dk.append(b); }
+  for (const [k, ad] of [["k", "Kazıyarak"], ["e", "Ekleyerek"]]) { const b = el("button", "", ad); b.type = "button"; b.dataset.yontem = k; b.onclick = () => { yontem = k; sec(`${/^\d+_/.test(S.id) ? S.id.slice(0, 2) : disler[0]}_${k}`); }; yk.append(b); }
+  for (const s of m.seri.filter(s => s.grup === "Köprü")) { const b = el("button", "", s.ad); b.type = "button"; b.dataset.id = s.id; b.onclick = () => sec(s.id); kk.append(b); }
+  $("seriler").append(el("p", "grup", "Tek kron"), dk, yk, el("p", "grup", "Köprü"), kk);
+  const [, id, n] = location.hash.match(/^#(.+)-(\d+)$/) || []; sec(id, +n || 0);
+}).catch(e => { $("adimlar").innerHTML = `<li class="soluk">Veri yüklenemedi (${e.message}).</li>`; });
+</script>
