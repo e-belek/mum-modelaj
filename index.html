@@ -5,6 +5,7 @@
 <title>Mum Modelaj</title>
 <meta name="description" content="Kron ve köprü mum modelajı, adım adım 3B.">
 <meta name="theme-color" content="#211e30">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='1' y='1' width='22' height='22' rx='6' fill='%23ffcf3f' stroke='%23141414' stroke-width='2'/%3E%3Ctext x='12' y='16.5' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='12' letter-spacing='-.6' fill='%23141414'%3Eeb%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/ortak/tasarim.css">
 <script src="/ortak/tema.js"></script>
 <style>
@@ -97,7 +98,7 @@ body.lock { overflow: hidden; }
     <button type="button" class="dugme kucuk ikincil" id="yardim" style="justify-self:start">Nasıl kullanılır?</button>
     <div class="panel aciklama" id="aciklama" aria-live="polite" hidden></div>
     <ol class="adimlar" id="adimlar"></ol>
-    <p class="renkler"><span><i style="background:#e6b840"></i>güdük</span><span><i style="background:#5b84d6"></i>mum</span><span><i style="background:#d9402f"></i>bağlantı</span></p>
+    <p class="renkler"><span><i style="background:#e6b840"></i>day</span><span><i style="background:#5b84d6"></i>mum</span><span><i style="background:#d9402f"></i>bağlantı</span></p>
   </div>
   <div class="sahne">
     <canvas id="view" aria-label="3B model"></canvas>
@@ -116,7 +117,9 @@ const YON = [["Bukkal", 0, 20], ["Oklüzal", 0, 80], ["Lingual", 180, 25], ["Mez
 const canvas = $("view"), rnd = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
 rnd.setPixelRatio(Math.min(devicePixelRatio, 2));
 const sahne = new THREE.Scene(), kam = new THREE.PerspectiveCamera(30, 1, 1, 500), isik = new THREE.DirectionalLight(0xffffff, 0.75);
-sahne.add(new THREE.HemisphereLight(0xffffff, 0x55505f, 0.75), kam); kam.add(isik); isik.position.set(-0.4, 0.6, 1);
+// isik kameraya bagli ve hedefi de kamerada: hangi yonden, ne kadar yakindan bakilirsa bakilsin yuzey ayni aydinlanir.
+// (Gok/yer isigi ust dislerin okluzalini karartiyordu; isik hedefi dunya merkezinde kaldigi icin yakin bakista isik yandan geliyordu.)
+sahne.add(new THREE.AmbientLight(0xffffff, 0.62), kam); kam.add(isik, isik.target); isik.position.set(-0.4, 0.6, 1); isik.target.position.set(0, 0, 0);
 // iki eksenli dondurme: yatay surukleme dik eksen (U) cevresinde, dikey surukleme sinirsiz devrilme.
 // Yana yatma ekseni yok (ufuk egilmez), kutupta kilit yok. Yakinlastirma ve kaydirma TrackballControls'ta kalir.
 function ikiEksen(cam, ctl, dom, U, E1) {
@@ -146,10 +149,30 @@ canvas.addEventListener("pointerdown", () => [...$("yonler").children].forEach(b
 const taban = new THREE.Group(), mum = new THREE.Group(); sahne.add(taban, mum);
 let M, S, buf, adim = 0, METIN = {}, yontem = "k"; const onbellek = new Map();
 
+// yumusak kose normalleri: alan agirlikli normal, sonra komsu koselerle "tur" kez ortalanir.
+// Az ucgenli modelde yakindan gorunen yamali koyu lekeleri (ucgen ucgen degisen egim) giderir.
+function yumusakNormal(pos, idx, tur = 3) {
+  const nv = pos.length / 3; let n = new Float32Array(nv * 3), m = new Float32Array(nv * 3);
+  const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
+  const birim = v => { for (let i = 0; i < nv; i++) { const l = Math.hypot(v[3*i], v[3*i+1], v[3*i+2]) || 1; v[3*i] /= l; v[3*i+1] /= l; v[3*i+2] /= l; } };
+  for (let f = 0; f < idx.length; f += 3) {
+    a.fromArray(pos, idx[f]*3); b.fromArray(pos, idx[f+1]*3); c.fromArray(pos, idx[f+2]*3); b.sub(a); c.sub(a); b.cross(c);
+    for (let k = 0; k < 3; k++) { const v = idx[f+k]*3; n[v] += b.x; n[v+1] += b.y; n[v+2] += b.z; }
+  }
+  birim(n);
+  for (let t = 0; t < tur; t++) {
+    m.set(n);
+    for (let f = 0; f < idx.length; f += 3) for (let k = 0; k < 3; k++) { const v = idx[f+k]*3, w = idx[f+(k+1)%3]*3;
+      for (let j = 0; j < 3; j++) { m[v+j] += n[w+j]; m[w+j] += n[v+j]; } }
+    birim(m); [n, m] = [m, n];
+  }
+  return n;
+}
 function parca(p, saydam) {
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(buf, p.pos, p.nv * 3), 3));
-  g.setIndex(new THREE.BufferAttribute(new Uint16Array(buf, p.idx, p.ni), 1)); g.computeVertexNormals();
+  g.setIndex(new THREE.BufferAttribute(new Uint16Array(buf, p.idx, p.ni), 1));
+  g.setAttribute("normal", new THREE.BufferAttribute(yumusakNormal(g.attributes.position.array, g.index.array), 3));
   const cam = saydam && p.renk === "mum";   // baglanti adimlarinda mum yari saydam: baglantinin yeri gorunsun
   return new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: RENK[p.renk], roughness: 0.65, metalness: 0, side: THREE.DoubleSide, transparent: cam, opacity: cam ? 0.4 : 1, depthWrite: !cam }));
 }
@@ -222,7 +245,7 @@ addEventListener("keydown", e => { if (document.querySelector(".tour")) return; 
 // tanitim turu: ilk ziyarette kendiliginden, sonra "Nasil kullanilir?" dugmesiyle
 const TUR = [
   [".disler", "Diş seçimi", "Mumlanacak dişi seçin."],
-  [".yontem", "Yöntem", "Kazıyarak: güdüğün üstüne mum blok yapılır, fazlası kazınır. Ekleyerek: mum parça parça eklenir; arka dişte koni, ön dişte çerçeve ile."],
+  [".yontem", "Yöntem", "Kazıyarak: dayın üstüne mum blok yapılır, fazlası kazınır. Ekleyerek: mum parça parça eklenir; arka dişte koni, ön dişte çerçeve ile."],
   ["#seriler > .secim", "Köprü", "Üç üyeli köprünün mumlamasını adım adım gösterir."],
   ["#yonler", "Bakış yönü", "Dokununca kamera o yüze döner."],
   ["canvas#view", "Döndürme ve yakınlaştırma", "Yatay sürükleyince model dik ekseni çevresinde döner. Dikey sürükleyince öne ya da arkaya devrilir; oklüzalin ötesine de geçer. Model yana yatmaz. Telefonda iki parmakla yakınlaştırın ve kaydırın; bilgisayarda tekerlek ve sağ tık kullanın."],
@@ -230,8 +253,8 @@ const TUR = [
   ["#tam", "Tam ekran", "Modeli tam ekranda açar. Yön düğmeleri sağ kenara geçer, altta adımın adı yazar."],
   [".scale", "Ölçek", "Çubuğun boyu yazan ölçü kadardır; yakınlaştırdıkça değişir."],
   ["#aciklama", "Adım açıklaması", "Adımda ne yapıldığı, nasıl yapıldığı ve neyin kontrol edileceği yazar."],
-  ["#adimlar", "Adım listesi", "Bir adıma dokunun; model o adıma geçer. Sıfırıncı adım boş güdüktür."],
-  [".renkler", "Renkler", "Sarı güdük, mavi mum, kırmızı bağlantıdır."],
+  ["#adimlar", "Adım listesi", "Bir adıma dokunun; model o adıma geçer. Sıfırıncı adım boş daydır."],
+  [".renkler", "Renkler", "Sarı day, mavi mum, kırmızı bağlantıdır."],
 ];
 function tur() {
   const steps = TUR.filter(([sel]) => { const e = document.querySelector(sel); return e && !e.hidden && e.getClientRects().length; });
