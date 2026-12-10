@@ -51,8 +51,8 @@
  },
  "Mum blok, karşıt dişin izi": {
   "ne": "Blok yumuşakken model kapatılır; karşıt dişin izi bloğun üst yüzüne çıkar.",
-  "nasil": "Bloğun üst katını ısıt, modeli kapat. Karşıt dişte kalemle işaretli temas noktaları muma geçer. Taşan mumu kes; yan yüzler düz kalsın. Karşıt model yoksa bu adım atlanır; üst yüz düz kalır.",
-  "kontrol": "Üst yüzde karşıt dişin çukur izi var. Temas noktalarının izi görünüyor. Blok hâlâ düz yüzlü."
+  "nasil": "Bloğun üst katını ısıt, modeli kapat. Karşıt dişte kalemle işaretli temas noktaları muma geçer. Taşan mumu kes; yan yüzler bozulmasın. Karşıt model yoksa bu adım atlanır; üst yüz düz kalır.",
+  "kontrol": "Üst yüzde karşıt dişin çukur izi var. Temas noktalarının izi görünüyor. Yan yüzler bozulmamış."
  },
  "Çatışmaların kazınması (çalışan, dengeleyen, protrüziv, retrüziv)": {
   "ne": "Çene hareketlerinde karşıt dişe çarpan mum kazınır. Dört hareket sırayla denenir: çalışan taraf, dengeleyen taraf, öne (protrüziv), geriye (retrüziv).",
@@ -136,7 +136,7 @@
  },
  "Mum blok (fazla boyutlu)": {
   "ne": "Güdük labialde, lingualde ve insizalde mumla doldurulur. Sonra düzeltilir ve bitmiş krondan büyük bir blok elde edilir.",
-  "nasil": "Yüzleri düz kes. Blok labialden bakınca köşeleri yuvarlak dikdörtgen, yandan bakınca insizale doğru incelen kama biçimindedir.",
+  "nasil": "Yüzleri pürüzsüz kes, kenarları hafif yuvarla. Blok labialden bakınca dişin dış hattını izler, yandan bakınca insizale doğru incelir. Servikalde mum bitim çizgisinden başlar ve dışa doğru açılarak genişler.",
   "kontrol": "Blok her yönde bitmiş krondan büyük. Mezialde ve distalde komşu dişlere dayanıyor."
  },
  "Labial yüz: insizal ve servikal düzlemler": {
@@ -205,8 +205,8 @@
   "kontrol": "Labialden bakınca dişin dış hattı ve köşeleri belli; karşı taraftaki aynı dişle simetrik. Oluklar sığ ve yumuşak geçişli. Modelde labial oluklar gösterilmez."
  },
  "Mum blok": {
-  "ne": "Güdük mumla kaplanır ve düz yüzlü bir blok yapılır. Bukkalde, lingualde ve okluzalde fazla mum bırakılır. Model henüz kapatılmaz.",
-  "nasil": "Mumu kat kat ekle; her kat öncekine kaynasın, arada hava kalmasın. Yan yüzleri düz kes. Blok mezialde ve distalde komşu dişlere dayanır. Üst yüzü komşu dişlerin tüberkül tepelerinden biraz yüksek ve düz bırak.",
-  "kontrol": "Blok dikdörtgen prizma biçiminde. Bitmiş dişten her yönde biraz büyük. Bitim çizgisi mumla örtülü. Mumda boşluk ve çatlak yok."
+  "ne": "Güdük mumla kaplanır ve dişin dış hattını izleyen bir blok yapılır. Bukkalde, lingualde ve okluzalde fazla mum bırakılır. Model henüz kapatılmaz.",
+  "nasil": "Mumu kat kat ekle; her kat öncekine kaynasın, arada hava kalmasın. Yan yüzleri dik ve pürüzsüz kes; okluzalden bakınca blok dişin dış hattını izler. Servikalde mum bitim çizgisinden başlar ve dışa doğru açılarak genişler. Kenarları hafif yuvarla. Blok mezialde ve distalde komşu dişlere dayanır. Üst yüzü komşu dişlerin tüberkül tepelerinden biraz yüksek ve düz bırak.",
+  "kontrol": "Blok okluzalden bakınca dişin dış hattına benziyor, köşeli kutu değil. Bitmiş dişten her yönde biraz büyük. Servikalde mum bitim çizgisinde bitiyor, taşma yok. Mumda boşluk ve çatlak yok."
  }
 }
