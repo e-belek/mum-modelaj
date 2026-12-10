@@ -59,7 +59,7 @@ h1 { font-size: 28px; }
 </div>
 <footer class="altbilgi">Modeller: University of Dundee, School of Dentistry (CC BY). Sağ taraf köprüleri sol taraf modelinin aynasıdır.</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/TrackballControls.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const RENK = { et: 0xe58c91, dis: 0xede6cc, guduk: 0xe6b840, mum: 0x5b84d6, bag: 0xd9402f };
@@ -68,7 +68,8 @@ const canvas = $("view"), rnd = new THREE.WebGLRenderer({ canvas, antialias: tru
 rnd.setPixelRatio(Math.min(devicePixelRatio, 2));
 const sahne = new THREE.Scene(), kam = new THREE.PerspectiveCamera(30, 1, 1, 500), isik = new THREE.DirectionalLight(0xffffff, 0.75);
 sahne.add(new THREE.HemisphereLight(0xffffff, 0x55505f, 0.75), kam); kam.add(isik); isik.position.set(-0.4, 0.6, 1);
-const ctl = new THREE.OrbitControls(kam, canvas); ctl.enableDamping = true;
+const ctl = new THREE.TrackballControls(kam, canvas); ctl.rotateSpeed = 3; ctl.staticMoving = true;   // ataletsiz: surukleme bitince durur, bakis dugmesi egik acilmaz
+ ctl.panSpeed = 0.6; ctl.zoomSpeed = 1.2; ctl.minDistance = 25; ctl.maxDistance = 250;   // her yone serbest donus (kutupta kilitlenmez)
 const taban = new THREE.Group(), mum = new THREE.Group(); sahne.add(taban, mum);
 let M, S, buf, adim = 0, METIN = {}, yontem = "k"; const onbellek = new Map();
 
@@ -114,7 +115,7 @@ async function sec(id, n = 0) {
   bak(0); goster(n);
 }
 
-function boyut() { const w = canvas.clientWidth, h = canvas.clientHeight; rnd.setSize(w, h, false); kam.aspect = w / h; kam.updateProjectionMatrix(); }
+function boyut() { const w = canvas.clientWidth, h = canvas.clientHeight; rnd.setSize(w, h, false); kam.aspect = w / h; kam.updateProjectionMatrix(); ctl.handleResize(); }
 new ResizeObserver(boyut).observe(canvas);
 (function ciz() { requestAnimationFrame(ciz); ctl.update(); rnd.render(sahne, kam); })();
 YON.forEach((y, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = y[0]; b.onclick = () => bak(i); $("yonler").append(b); });
