@@ -36,6 +36,11 @@ h1 { font-size: 28px; }
 .ust, .alt { position: absolute; left: 12px; right: 12px; display: flex; gap: 8px; align-items: center; pointer-events: none; }
 .ust { top: 12px; } .alt { bottom: 12px; justify-content: center; }
 .ust > *, .alt > * { pointer-events: auto; }
+#tam { position: absolute; right: 12px; bottom: 12px; min-width: 44px; min-height: 44px; }
+/* tam ekran: tarayici destekliyorsa :fullscreen, desteklemiyorsa (iPhone) .tam ile sayfayi kaplar */
+.sahne.tam { position: fixed; inset: 0; z-index: 50; height: 100dvh !important; border-radius: 0; margin: 0; }
+.sahne:fullscreen { width: 100vw; height: 100vh !important; border-radius: 0; }
+body.kilit { overflow: hidden; }
 .baslik { font: 500 var(--k2) var(--f-mono); color: #f3ead6; margin-left: auto; text-align: right; }
 .renkler { font: 500 var(--k1) var(--f-mono); color: var(--soluk); display: flex; flex-wrap: wrap; gap: 4px 12px; }
 .renkler i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; border: 1px solid var(--cizgi); }
@@ -47,7 +52,6 @@ h1 { font-size: 28px; }
   <nav></nav><button class="tema-dugme" onclick="tema()">tema</button></header>
 <div class="app">
   <div class="yan">
-    <div><h1>Mum Modelaj</h1><p class="soluk" style="margin:6px 0 0">Kron ve köprü mumlaması, adım adım. Ara biçimler yaklaşıktır.</p></div>
     <div class="panel" id="seriler"></div>
     <div class="panel aciklama" id="aciklama" aria-live="polite" hidden></div>
     <ol class="adimlar" id="adimlar"></ol>
@@ -56,6 +60,7 @@ h1 { font-size: 28px; }
   <div class="sahne">
     <canvas id="view" aria-label="3B model"></canvas>
     <div class="ust secim" id="yonler"></div>
+    <button type="button" class="dugme kucuk" id="tam" aria-pressed="false" aria-label="Tam ekran" title="Tam ekran">⛶</button>
     <div class="alt"><button class="dugme kucuk" id="geri" aria-label="Önceki adım">‹</button><span class="baslik" id="say" style="margin:0 6px"></span><button class="dugme kucuk" id="ileri" aria-label="Sonraki adım">›</button></div>
   </div>
 </div>
@@ -121,6 +126,20 @@ function boyut() { const w = canvas.clientWidth, h = canvas.clientHeight; rnd.se
 new ResizeObserver(boyut).observe(canvas);
 (function ciz() { requestAnimationFrame(ciz); ctl.update(); rnd.render(sahne, kam); })();
 YON.forEach((y, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = y[0]; b.onclick = () => bak(i); $("yonler").append(b); });
+{ // tam ekran: once tarayicinin kendi tam ekrani; yoksa ya da reddedilirse sayfayi kaplayan sinif
+  const sh = document.querySelector(".sahne"), fs = () => document.fullscreenElement || document.webkitFullscreenElement;
+  const isaret = () => $("tam").setAttribute("aria-pressed", !!fs() || sh.classList.contains("tam"));
+  const kapla = a => { sh.classList.toggle("tam", a); document.body.classList.toggle("kilit", a); isaret(); };
+  $("tam").onclick = () => {
+    if (fs()) return (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    if (sh.classList.contains("tam")) return kapla(false);
+    const r = sh.requestFullscreen || sh.webkitRequestFullscreen;
+    if (!r) return kapla(true);
+    try { const p = r.call(sh); if (p && p.catch) p.catch(() => kapla(true)); } catch (e) { kapla(true); }
+  };
+  addEventListener("fullscreenchange", isaret); addEventListener("webkitfullscreenchange", isaret);
+  addEventListener("keydown", e => { if (e.key === "Escape") kapla(false); });
+}
 $("geri").onclick = () => goster(adim - 1); $("ileri").onclick = () => goster(adim + 1);
 addEventListener("keydown", e => { if (e.key === "ArrowRight") goster(adim + 1); else if (e.key === "ArrowLeft") goster(adim - 1); });
 
