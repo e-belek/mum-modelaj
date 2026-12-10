@@ -39,7 +39,9 @@ h1 { font-size: 28px; }
 .baslik { font: 500 var(--k2) var(--f-mono); color: #f3ead6; margin-left: auto; text-align: right; }
 .renkler { font: 500 var(--k1) var(--f-mono); color: var(--soluk); display: flex; flex-wrap: wrap; gap: 4px 12px; }
 .renkler i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; border: 1px solid var(--cizgi); }
-@media (max-width: 860px) { .app { grid-template-columns: 1fr; } .sahne { order: -1; min-height: 0; height: 58vh; } }
+@media (max-width: 860px) { .app { grid-template-columns: 1fr; } .sahne { min-height: 0; height: 58vh; }
+  /* telefonda sira: dis secimi, goruntuleyici, aciklama ve adimlar */
+  .yan { display: contents; } .aciklama, .adimlar, .renkler { order: 1; } }
 </style>
 <header class="serit"><a class="ev" href="/" aria-label="Ana sayfa">eb</a><a class="site" href="./">mum-modelaj</a>
   <nav></nav><button class="tema-dugme" onclick="tema()">tema</button></header>
