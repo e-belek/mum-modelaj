@@ -1,8 +1,8 @@
 {
  "Güdük": {
-  "ne": "Güdük mumlamaya hazırlanır. Bitim çizgisi işaretlenir. Güdüğe önce lak, sonra ayırıcı sürülür. Karşıt çenenin modeli varsa iki model artikülatöre alınır; okluzal adımlar ve kapanış kontrolleri karşıt dişe göre yapılır.",
+  "ne": "Güdük mumlamaya hazırlanır. Bitim çizgisi işaretlenir. Güdüğe önce lak, sonra ayırıcı sürülür. Karşıt çenenin modeli varsa iki model artikülatöre alınır; oklüzal adımlar ve kapanış kontrolleri karşıt dişe göre yapılır.",
   "nasil": "Bitim çizgisini kalemle çiz. Lakı güdüğün üstüne ince kat sür; bitim çizgisine 1 mm kala bırak. Lak kurusun. Sonra ayırıcıyı (ya da çok ince vazelini) fırçayla bütün güdüğe ve bitim çizgisine sür, fazlasını al.",
-  "kontrol": "Bitim çizgisi her yerden görünüyor ve üstünde lak yok. Lak kuru ve eşit. Yüzeyde birikmiş ayırıcı ya da vazelin yok; kalın kat mumun oturmasını bozar. Karşıt model yoksa: \"modeli kapat\" diyen kontroller yapılamaz. Okluzal biçimi komşu dişlerin tüberkül yüksekliğine, marjinal sırtlarına ve oluk hizasına göre kur."
+  "kontrol": "Bitim çizgisi her yerden görünüyor ve üstünde lak yok. Lak kuru ve eşit. Yüzeyde birikmiş ayırıcı ya da vazelin yok; kalın kat mumun oturmasını bozar. Karşıt model yoksa: \"modeli kapat\" diyen kontroller yapılamaz. Oklüzal biçimi komşu dişlerin tüberkül yüksekliğine, marjinal sırtlarına ve oluk hizasına göre kur."
  },
  "Mum taban": {
   "ne": "Güdük ince ve eşit kalınlıkta bir mum katla kaplanır (yaklaşık 0,4 mm). Sonraki bütün parçalar bu tabanın üstüne eklenir.",
@@ -61,7 +61,7 @@
  },
  "Bukkal embrazürlerin açılması": {
   "ne": "Bloğun bukkal köşeleri kesilir. Komşu dişlerle arada bukkal embrazürler (dişler arası açıklık) oluşur.",
-  "nasil": "Bukkalden bak: mezialde ve distalde birer eğik kesim yap; blok servikale doğru daralsın. Okluzalden bak: bukkal köşeleri pahla.",
+  "nasil": "Bukkalden bak: mezialde ve distalde birer eğik kesim yap; blok servikale doğru daralsın. Oklüzalden bak: bukkal köşeleri pahla.",
   "kontrol": "Embrazürler komşu dişlerdekilerle aynı açıklıkta. Temas noktaları yerinde duruyor."
  },
  "Bukkal yüz, tüberkül tepeleri, köşelerin yuvarlanması": {
@@ -76,16 +76,16 @@
  },
  "Tüberkül tepelerinin yeri, yumuşatma": {
   "ne": "Tüberkül tepelerinin yeri kesinleştirilir. Keskin kenarlar yumuşatılır.",
-  "nasil": "Her tepeyi okluzalden ve yandan kontrol et. Yeri yanlışsa çevresinden mum alarak tepeyi kaydır.",
+  "nasil": "Her tepeyi oklüzalden ve yandan kontrol et. Yeri yanlışsa çevresinden mum alarak tepeyi kaydır.",
   "kontrol": "Tepeler doğru yerde ve doğru yükseklikte. Yüzeyde keskin kenar kalmadı."
  },
  "Marjinal sırt profili, bukkal doku": {
-  "ne": "Mezial ve distal marjinal sırtlar biçimlendirilir. Bukkal yüze doku verilir. Bu adımın sonunda dış biçim biter; okluzal yüz henüz oluksuz, sığ bir çukurdur.",
+  "ne": "Mezial ve distal marjinal sırtlar biçimlendirilir. Bukkal yüze doku verilir. Bu adımın sonunda dış biçim biter; oklüzal yüz henüz oluksuz, sığ bir çukurdur.",
   "nasil": "Marjinal sırtı temas noktasının üstünde bırak. Bukkal yüzde dikey çöküntüleri (gelişim olukları) ve servikaldeki daralmayı işle.",
   "kontrol": "Marjinal sırtlar komşu dişlerin marjinal sırtlarıyla aynı yükseklikte. Dış biçim bitmiş dişe benziyor."
  },
  "Ana oluklar": {
-  "ne": "Okluzal yüzde ana oluklar ince çizgi olarak açılır.",
+  "ne": "Oklüzal yüzde ana oluklar ince çizgi olarak açılır.",
   "nasil": "Önce çukurların (fossa) yerini işaretle. Sonra çukurları birleştiren meziodistal oluğu, ardından bukkal ve lingual olukları aç.",
   "kontrol": "Oluklar tüberkülleri doğru yerden ayırıyor. Oluklar ince; sırtlara zarar verilmedi."
  },
@@ -99,10 +99,10 @@
   "nasil": "Sırtları koru; yalnız keskin kenarları al. Kenardaki mumu bitim çizgisi boyunca yeniden erit ve güdüğe bastır. Yüzeyi yumuşak bezle parlat.",
   "kontrol": "Modeli kapat: temaslar işaretli noktalarda. Kenar bitim çizgisinde; açıklık ve taşma yok. Kron güdükten bozulmadan çıkıyor."
  },
- "Mum taban; aksiyal yüzler tam kontur, okluzal temassız": {
-  "ne": "Güdük ince bir mum katla kaplanır. Sonra bukkal, lingual, mezial ve distal yüzler son biçimine getirilir. Okluzal yüz alçak bırakılır; karşıt dişe değmez.",
-  "nasil": "Yan yüzlere mumu kat kat ekle. Temas noktalarını komşu dişlere göre kur. Okluzal yüzü düz ve alçak bırak; tüberküller sonraki adımlarda eklenecek.",
-  "kontrol": "Yan yüzler komşu dişlerle uyumlu. Temas noktaları var. Model kapalıyken okluzalde karşıt dişle arada boşluk kalıyor."
+ "Mum taban; aksiyal yüzler tam kontur, oklüzal temassız": {
+  "ne": "Güdük ince bir mum katla kaplanır. Sonra bukkal, lingual, mezial ve distal yüzler son biçimine getirilir. Oklüzal yüz alçak bırakılır; karşıt dişe değmez.",
+  "nasil": "Yan yüzlere mumu kat kat ekle. Temas noktalarını komşu dişlere göre kur. Oklüzal yüzü düz ve alçak bırak; tüberküller sonraki adımlarda eklenecek.",
+  "kontrol": "Yan yüzler komşu dişlerle uyumlu. Temas noktaları var. Model kapalıyken oklüzalde karşıt dişle arada boşluk kalıyor."
  },
  "Destek tüberkül konileri": {
   "ne": "Destek tüberküllerin yerine birer mum koni dikilir. Destek tüberküller üst dişlerde lingual, alt dişlerde bukkal tüberküllerdir.",
@@ -115,12 +115,12 @@
   "kontrol": "Kapanışta bu koniler karşıt dişe değmiyor. Hareketlerde çarpma yok."
  },
  "Çevre marjinal sırtlar (bukkal, lingual, proksimal)": {
-  "ne": "Koniler mum sırtlarla birbirine bağlanır. Okluzal yüzün çevresi oluşur: tüberküllerin mezial ve distal sırtları ile mezial ve distal marjinal sırtlar.",
+  "ne": "Koniler mum sırtlarla birbirine bağlanır. Oklüzal yüzün çevresi oluşur: tüberküllerin mezial ve distal sırtları ile mezial ve distal marjinal sırtlar.",
   "nasil": "Sırtı bir koninin ucundan başlat, yandaki koniye ya da marjinal sırta bağla. Çevreyi tek tur hâlinde tamamla.",
-  "kontrol": "Okluzalden bak: çevre kapalı bir halka. Marjinal sırtlar komşu dişlerle aynı yükseklikte."
+  "kontrol": "Oklüzalden bak: çevre kapalı bir halka. Marjinal sırtlar komşu dişlerle aynı yükseklikte."
  },
  "Destek tüberkül üçgen sırtları": {
-  "ne": "Destek tüberküllerin tepesinden okluzal yüzün ortasına inen üçgen sırtlar eklenir.",
+  "ne": "Destek tüberküllerin tepesinden oklüzal yüzün ortasına inen üçgen sırtlar eklenir.",
   "nasil": "Sırtı tepeden başlat, santral oluğa doğru indir. Sırt tepede dar, aşağıda geniş olur.",
   "kontrol": "Sırtlar ortada birbirine değmiyor; arada oluk kalıyor. Kapanışta erken temas yok."
  },
@@ -129,8 +129,8 @@
   "nasil": "Sırtı tepeden santral oluğa doğru indir.",
   "kontrol": "Karşılıklı sırtlar arasında santral oluk kendiliğinden oluştu. Oluk kazınmadı."
  },
- "Ek anatomi: okluzal boşlukların doldurulması": {
-  "ne": "Sırtlar arasında kalan boşluklar doldurulur. Okluzal yüz tamamlanır ve düzeltilir.",
+ "Ek anatomi: oklüzal boşlukların doldurulması": {
+  "ne": "Sırtlar arasında kalan boşluklar doldurulur. Oklüzal yüz tamamlanır ve düzeltilir.",
   "nasil": "Boşluğu doldururken oluğu kapatma. Kenardaki mumu bitim çizgisi boyunca yeniden erit ve güdüğe bastır.",
   "kontrol": "Modeli kapat: temaslar doğru noktalarda. Oluklar açık. Kenar bitim çizgisinde. Kron güdükten bozulmadan çıkıyor."
  },
@@ -181,13 +181,13 @@
  },
  "Pontik ayrı mumlanır, boşluğa yerleştirilir; doku yüzü kretin bukkaline hafif değer": {
   "ne": "Pontik (gövde) eksik dişin yerine gelen parçadır. Ayrı mumlanır ve boşluğa yerleştirilir.",
-  "nasil": "Pontiğin okluzal yüzünü ve bukkal yüzünü komşu dişlere göre biçimlendir. Alt yüzü (doku yüzü) krete yalnız bukkalde ve hafifçe değsin; lingualde kretten uzaklaşsın.",
+  "nasil": "Pontiğin oklüzal yüzünü ve bukkal yüzünü komşu dişlere göre biçimlendir. Alt yüzü (doku yüzü) krete yalnız bukkalde ve hafifçe değsin; lingualde kretten uzaklaşsın.",
   "kontrol": "Pontik iki kronla aynı hizada. Doku yüzü dışbükey ve düzgün; kreti sıkıştırmıyor. Altı temizlenebilir."
  },
  "Mezial bağlantı: pontik mezial desteğe mumla bağlanır": {
   "ne": "Pontik önce mezialdeki destek krona bağlanır.",
-  "nasil": "Bağlantıyı temas noktasının altına, köke doğru koy. Okluzal embrazüre ve marjinal sırta mum taşırma. Bağlantının yüksekliği genişliğinden fazla olsun.",
-  "kontrol": "Okluzalden bak: marjinal sırtlar ve okluzal embrazür bozulmadı. Bağlantının altında, diş etiyle arada açıklık var."
+  "nasil": "Bağlantıyı temas noktasının altına, köke doğru koy. Oklüzal embrazüre ve marjinal sırta mum taşırma. Bağlantının yüksekliği genişliğinden fazla olsun.",
+  "kontrol": "Oklüzalden bak: marjinal sırtlar ve oklüzal embrazür bozulmadı. Bağlantının altında, diş etiyle arada açıklık var."
  },
  "Distal bağlantı: pontik distal desteğe bağlanır": {
   "ne": "Pontik distaldeki destek krona bağlanır. Köprü tek parça olur.",
@@ -196,7 +196,7 @@
  },
  "Bağlantı geçişleri yuvarlanır, embrazürler açık bırakılır; bitmiş mum köprü": {
   "ne": "Bağlantıların kronlara ve pontiğe birleştiği yerler yuvarlanır. Köprü bitirilir.",
-  "nasil": "Bağlantı çevresinde keskin köşe bırakma. Okluzal, bukkal, lingual ve diş eti tarafındaki embrazürleri kapatma. Kenarları bitim çizgisinde yeniden erit ve bastır.",
+  "nasil": "Bağlantı çevresinde keskin köşe bırakma. Oklüzal, bukkal, lingual ve diş eti tarafındaki embrazürleri kapatma. Kenarları bitim çizgisinde yeniden erit ve bastır.",
   "kontrol": "Dört embrazür de açık. Bağlantılar yeterince kalın. Kapanışta erken temas yok. Kenarlar bitim çizgisinde."
  },
  "Labial düz alanın sınırlanması, köşelerin yuvarlanması, labial doku": {
@@ -205,8 +205,8 @@
   "kontrol": "Labialden bakınca dişin dış hattı ve köşeleri belli; karşı taraftaki aynı dişle simetrik. Oluklar sığ ve yumuşak geçişli. Modelde labial oluklar gösterilmez."
  },
  "Mum blok": {
-  "ne": "Güdük mumla kaplanır ve dişin dış hattını izleyen bir blok yapılır. Bukkalde, lingualde ve okluzalde fazla mum bırakılır. Model henüz kapatılmaz.",
-  "nasil": "Mumu kat kat ekle; her kat öncekine kaynasın, arada hava kalmasın. Yan yüzleri dik ve pürüzsüz kes; okluzalden bakınca blok dişin dış hattını izler. Servikalde mum bitim çizgisinden başlar ve dışa doğru açılarak genişler. Kenarları hafif yuvarla. Blok mezialde ve distalde komşu dişlere dayanır. Üst yüzü komşu dişlerin tüberkül tepelerinden biraz yüksek ve düz bırak.",
-  "kontrol": "Blok okluzalden bakınca dişin dış hattına benziyor, köşeli kutu değil. Bitmiş dişten her yönde biraz büyük. Servikalde mum bitim çizgisinde bitiyor, taşma yok. Mumda boşluk ve çatlak yok."
+  "ne": "Güdük mumla kaplanır ve dişin dış hattını izleyen bir blok yapılır. Bukkalde, lingualde ve oklüzalde fazla mum bırakılır. Model henüz kapatılmaz.",
+  "nasil": "Mumu kat kat ekle; her kat öncekine kaynasın, arada hava kalmasın. Yan yüzleri dik ve pürüzsüz kes; oklüzalden bakınca blok dişin dış hattını izler. Servikalde mum bitim çizgisinden başlar ve dışa doğru açılarak genişler. Kenarları hafif yuvarla. Blok mezialde ve distalde komşu dişlere dayanır. Üst yüzü komşu dişlerin tüberkül tepelerinden biraz yüksek ve düz bırak.",
+  "kontrol": "Blok oklüzalden bakınca dişin dış hattına benziyor, köşeli kutu değil. Bitmiş dişten her yönde biraz büyük. Servikalde mum bitim çizgisinde bitiyor, taşma yok. Mumda boşluk ve çatlak yok."
  }
 }

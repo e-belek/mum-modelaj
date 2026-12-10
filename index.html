@@ -31,17 +31,58 @@ h1 { font-size: 28px; }
 .aciklama h2 { font-size: 18px; margin-bottom: 8px; }
 .aciklama h3 { font: 500 var(--k1) var(--f-mono); color: var(--soluk); margin: 10px 0 2px; letter-spacing: 0; }
 .aciklama p { margin: 0; font-size: 15px; }
-.sahne { position: relative; min-height: 560px; height: calc(100vh - 52px - 32px); overflow: hidden; }
+.sahne { --wax: var(--kimlik); --wax-ink: var(--murekkep); --wax-soft: color-mix(in srgb, var(--kimlik) 32%, var(--panel));
+  position: relative; min-height: 560px; height: calc(100vh - 52px - 32px); overflow: hidden; }
 .sahne canvas { display: block; width: 100%; height: 100%; touch-action: none; }
-.ust, .alt { position: absolute; left: 12px; right: 12px; display: flex; gap: 8px; align-items: center; pointer-events: none; }
-.ust { top: 12px; } .alt { bottom: 12px; justify-content: center; }
-.ust > *, .alt > * { pointer-events: auto; }
-#tam { position: absolute; right: 12px; bottom: 12px; min-width: 44px; min-height: 44px; }
-/* tam ekran: tarayici destekliyorsa :fullscreen, desteklemiyorsa (iPhone) .tam ile sayfayi kaplar */
-.sahne.tam { position: fixed; inset: 0; z-index: 50; height: 100dvh !important; border-radius: 0; margin: 0; }
+/* tabla ustu dugmeler: dis anatomisi goruntuleyicisiyle ayni dil (ustte yonler + tam ekran, altta adim gecisi) */
+.bar { position: absolute; left: 10px; right: 10px; top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; pointer-events: none; z-index: 2; }
+.bar > * { pointer-events: auto; }
+.seg, .icon, .pager { background: var(--panel); border: 2px solid var(--cizgi); border-radius: var(--r-kucuk); box-shadow: 3px 3px 0 var(--golge); }
+.seg { display: flex; gap: 2px; padding: 3px; min-width: 0; box-sizing: border-box; }
+.faces { order: 3; flex: 1 1 auto; max-width: 430px; }
+.seg button { flex: 1 1 0; min-width: 0; height: 40px; padding: 0 9px; border: 0; background: transparent; border-radius: 8px; cursor: pointer;
+  font: 800 var(--k2) var(--f); color: var(--yazi); white-space: nowrap; }
+.seg button:hover, .icon:hover, .pager button:hover { background: var(--wax-soft); }
+.seg button[aria-pressed="true"], .icon[aria-pressed="true"] { background: var(--wax); color: var(--wax-ink); }
+.icon { order: 5; flex: none; width: 50px; height: 50px; display: grid; place-items: center; cursor: pointer; color: var(--yazi); padding: 0; }
+.icon svg { width: 20px; height: 20px; }
+.pager { position: absolute; left: 50%; bottom: 10px; z-index: 2; transform: translateX(-50%); display: flex; align-items: center; gap: 6px; padding: 4px; max-width: calc(100% - 20px); box-sizing: border-box; }
+.pager button { flex: none; border: 0; background: transparent; color: var(--yazi); width: 40px; height: 40px; border-radius: 8px; cursor: pointer; font-size: 1.1rem; }
+.pager button:disabled { opacity: 0.3; cursor: default; background: transparent; }
+.pager span span { padding: 0; }
+.pager span { font-weight: 800; font-size: var(--k2); padding: 0 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* tam ekranda: solda seri adi, yonler sag kenarda dikey ve kisaltmali, altta adim adi */
+.tag { display: none; flex: 1 1 auto; min-width: 0; order: 1; font: 800 1.1rem var(--f); letter-spacing: -0.02em; padding-left: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+.ab, #adimad { display: none; }
+.sahne.full .tag, .sahne:fullscreen .tag { display: block; }
+.sahne.full #adimad, .sahne:fullscreen #adimad { display: inline; }
+.sahne.full .faces, .sahne:fullscreen .faces { position: fixed; right: max(10px, env(safe-area-inset-right, 0px)); top: 50%; transform: translateY(-50%); flex-direction: column; max-width: none; }
+.sahne.full .faces button, .sahne:fullscreen .faces button { width: 40px; height: 40px; flex: none; padding: 0; }
+.sahne.full .faces .fl, .sahne:fullscreen .faces .fl { display: none; }
+.sahne.full .faces .ab, .sahne:fullscreen .faces .ab { display: inline; }
+/* tam ekran: tarayici destekliyorsa :fullscreen, desteklemiyorsa (iPhone) .full ile sayfayi kaplar */
+.sahne.full { position: fixed; inset: 0; z-index: 50; width: 100vw; height: 100dvh !important; min-height: 0; border-radius: 0; margin: 0; }
 .sahne:fullscreen { width: 100vw; height: 100vh !important; border-radius: 0; }
-body.kilit { overflow: hidden; }
-.baslik { font: 500 var(--k2) var(--f-mono); color: #f3ead6; margin-left: auto; text-align: right; }
+.sahne.full .bar, .sahne:fullscreen .bar { top: max(10px, env(safe-area-inset-top, 0px)); }
+.sahne.full .pager, .sahne:fullscreen .pager { bottom: max(10px, env(safe-area-inset-bottom, 0px)); }
+body.lock { overflow: hidden; }
+/* olcek cubugu: boyu yakinlastirmayla degisir */
+.scale { position: absolute; right: 14px; bottom: 14px; z-index: 1; display: flex; flex-direction: column; align-items: flex-end; gap: 3px; font: 500 var(--k1)/1 var(--f-mono); color: var(--soluk); pointer-events: none; white-space: nowrap; }
+.scale i { display: block; height: 7px; box-sizing: border-box; border: 2px solid var(--soluk); border-top: 0; }
+.sahne.full .scale, .sahne:fullscreen .scale { bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }   /* tam ekranda adim adinin ustunde */
+/* tanitim turu (dis anatomisi sitesindekiyle ayni): hedef oge aydinlatilir, yaninda kisa aciklama karti */
+.tour { position: fixed; inset: 0; z-index: 60; }
+.tour .spot { position: fixed; border-radius: var(--r-kucuk); box-shadow: 0 0 0 9999px rgba(10, 12, 15, 0.62); outline: 3px solid var(--kimlik); transition: all 0.25s ease; pointer-events: none; }
+.tour .card { position: fixed; width: min(320px, calc(100vw - 24px)); background: var(--panel); color: var(--yazi); border: 2px solid var(--cizgi); border-radius: var(--r); padding: 14px 16px 12px; box-shadow: 5px 5px 0 var(--golge); transition: top 0.25s ease, left 0.25s ease; }
+.tour .card h4 { margin: 0 0 6px; font: 800 1.05rem var(--f); letter-spacing: -0.02em; }
+.tour .card p { margin: 0 0 12px; font-size: var(--k3); line-height: 1.45; }
+.tour .nav { display: flex; align-items: center; gap: 8px; }
+.tour .nav .n { color: var(--soluk); font: 500 var(--k2) var(--f-mono); margin-right: auto; }
+.tour .nav button { font: 800 var(--k2) var(--f); padding: 6px 12px; border-radius: var(--r-kucuk); border: 2px solid var(--cizgi); background: var(--panel); color: var(--yazi); cursor: pointer; box-shadow: 2px 2px 0 var(--golge); }
+.tour .nav button.go { background: var(--kimlik); color: var(--murekkep); }
+.tour .nav button:focus-visible { outline: 2px solid var(--yazi); outline-offset: 2px; }
+.tour .skip { position: absolute; top: 8px; right: 10px; border: 0; background: none; color: var(--soluk); font: inherit; font-size: var(--k2); cursor: pointer; }
+@media (max-width: 560px) { .seg button { padding: 0 4px; } .sahne:not(.full):not(:fullscreen) .faces { order: 6; flex-basis: 100%; max-width: none; } }
 .renkler { font: 500 var(--k1) var(--f-mono); color: var(--soluk); display: flex; flex-wrap: wrap; gap: 4px 12px; }
 .renkler i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; border: 1px solid var(--cizgi); }
 @media (max-width: 860px) { .app { grid-template-columns: 1fr; } .sahne { min-height: 0; height: 58vh; }
@@ -53,15 +94,16 @@ body.kilit { overflow: hidden; }
 <div class="app">
   <div class="yan">
     <div class="panel" id="seriler"></div>
+    <button type="button" class="dugme kucuk ikincil" id="yardim" style="justify-self:start">Nasıl kullanılır?</button>
     <div class="panel aciklama" id="aciklama" aria-live="polite" hidden></div>
     <ol class="adimlar" id="adimlar"></ol>
     <p class="renkler"><span><i style="background:#e6b840"></i>güdük</span><span><i style="background:#5b84d6"></i>mum</span><span><i style="background:#d9402f"></i>bağlantı</span></p>
   </div>
   <div class="sahne">
     <canvas id="view" aria-label="3B model"></canvas>
-    <div class="ust secim" id="yonler"></div>
-    <button type="button" class="dugme kucuk" id="tam" aria-pressed="false" aria-label="Tam ekran" title="Tam ekran">⛶</button>
-    <div class="alt"><button class="dugme kucuk" id="geri" aria-label="Önceki adım">‹</button><span class="baslik" id="say" style="margin:0 6px"></span><button class="dugme kucuk" id="ileri" aria-label="Sonraki adım">›</button></div>
+    <div class="bar"><div class="tag" id="tag"></div><div class="seg faces" role="group" aria-label="Bakış yönü" id="yonler"></div><button type="button" class="icon" id="tam" aria-pressed="false"></button></div>
+    <span class="scale" title="Ölçek"><i id="olcek"></i><span id="olcekmm"></span></span>
+    <div class="pager"><button type="button" id="geri" aria-label="Önceki adım">‹</button><span><span id="say"></span><span id="adimad"></span></span><button type="button" id="ileri" aria-label="Sonraki adım">›</button></div>
   </div>
 </div>
 <footer class="altbilgi">Modeller: University of Dundee, School of Dentistry (CC BY). Sağ taraf köprüleri sol taraf modelinin aynasıdır.</footer>
@@ -70,13 +112,37 @@ body.kilit { overflow: hidden; }
 <script>
 const $ = id => document.getElementById(id);
 const RENK = { et: 0xe58c91, dis: 0xede6cc, guduk: 0xe6b840, mum: 0x5b84d6, bag: 0xd9402f };
-const YON = [["Bukkal", 0, 20], ["Okluzal", 0, 80], ["Lingual", 180, 25], ["Mezial", -90, 15], ["Distal", 90, 15]];   // ad, bukkalden donus, okluzale yukselme (derece)
+const YON = [["Bukkal", 0, 20], ["Oklüzal", 0, 80], ["Lingual", 180, 25], ["Mezial", -90, 15], ["Distal", 90, 15]];   // ad, bukkalden donus, okluzale yukselme (derece)
 const canvas = $("view"), rnd = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
 rnd.setPixelRatio(Math.min(devicePixelRatio, 2));
 const sahne = new THREE.Scene(), kam = new THREE.PerspectiveCamera(30, 1, 1, 500), isik = new THREE.DirectionalLight(0xffffff, 0.75);
 sahne.add(new THREE.HemisphereLight(0xffffff, 0x55505f, 0.75), kam); kam.add(isik); isik.position.set(-0.4, 0.6, 1);
-const ctl = new THREE.TrackballControls(kam, canvas); ctl.rotateSpeed = 3; ctl.staticMoving = true;   // ataletsiz: surukleme bitince durur, bakis dugmesi egik acilmaz
- ctl.panSpeed = 0.6; ctl.zoomSpeed = 1.2; ctl.minDistance = 25; ctl.maxDistance = 250;   // her yone serbest donus (kutupta kilitlenmez)
+// iki eksenli dondurme: yatay surukleme dik eksen (U) cevresinde, dikey surukleme sinirsiz devrilme.
+// Yana yatma ekseni yok (ufuk egilmez), kutupta kilit yok. Yakinlastirma ve kaydirma TrackballControls'ta kalir.
+function ikiEksen(cam, ctl, dom, U, E1) {
+  ctl.noRotate = true;
+  const E2 = U.clone().cross(E1), P = new Map(), h = new THREE.Vector3(), up = new THREE.Vector3(); let az, el, yon, aktif = false;
+  dom.addEventListener("pointerdown", e => {
+    P.set(e.pointerId, [e.clientX, e.clientY]); aktif = P.size === 1 && e.button === 0; if (!aktif) return;
+    const g = cam.position.clone().sub(ctl.target), r = g.length(); up.setFromMatrixColumn(cam.matrixWorld, 1);
+    el = Math.asin(Math.max(-1, Math.min(1, g.dot(U) / r))); h.copy(g).addScaledVector(U, -g.dot(U));
+    if (h.length() < r * 1e-3) h.copy(up).multiplyScalar(-Math.sign(el));   // tam tepeden bakis: yatay yon kameranin ust kenarindan okunur
+    az = Math.atan2(h.dot(E2), h.dot(E1));
+    if (h.length() >= r * 1e-3 && up.dot(U) < 0) { el = Math.PI - el; az += Math.PI; }   // kamera bas asagi
+    yon = Math.cos(el) < 0 ? -1 : 1;   // bas asagiyken yatay surukleme ters donmesin
+  });
+  addEventListener("pointermove", e => {
+    const p = P.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; p[0] = e.clientX; p[1] = e.clientY;
+    if (!aktif) return; const k = 2 * Math.PI / dom.clientHeight, r = cam.position.distanceTo(ctl.target); az -= yon * dx * k; el += dy * k;
+    h.copy(E1).multiplyScalar(Math.cos(az)).addScaledVector(E2, Math.sin(az));
+    cam.up.copy(U).multiplyScalar(Math.cos(el)).addScaledVector(h, -Math.sin(el));
+    cam.position.copy(ctl.target).addScaledVector(h, r * Math.cos(el)).addScaledVector(U, r * Math.sin(el));
+  });
+  const bitir = e => { P.delete(e.pointerId); aktif = false; }; addEventListener("pointerup", bitir); addEventListener("pointercancel", bitir);
+}
+const ctl = new THREE.TrackballControls(kam, canvas); ctl.staticMoving = true; ctl.panSpeed = 0.6; ctl.zoomSpeed = 1.2; ctl.minDistance = 25; ctl.maxDistance = 250;
+ikiEksen(kam, ctl, canvas, new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1));
+canvas.addEventListener("pointerdown", () => [...$("yonler").children].forEach(b => b.setAttribute("aria-pressed", false)));   // elle cevirince yon dugmesi secimden cikar
 const taban = new THREE.Group(), mum = new THREE.Group(); sahne.add(taban, mum);
 let M, S, buf, adim = 0, METIN = {}, yontem = "k"; const onbellek = new Map();
 
@@ -104,7 +170,7 @@ function goster(n) {
   [...$("adimlar").children].forEach((li, k) => li.firstChild.setAttribute("aria-pressed", k === adim));
   const x = METIN[a.ad], kutu = $("aciklama"); kutu.hidden = !x;   // metni olmayan adimda kutu gizlenir
   if (x) { kutu.innerHTML = "<h2></h2><h3>Ne yapılır</h3><p></p><h3>Nasıl</h3><p></p><h3>Kontrol</h3><p></p>"; [`${adim}. ${a.ad}`, , x.ne, , x.nasil, , x.kontrol].forEach((y, k) => { if (y) kutu.children[k].textContent = y; }); }
-  $("say").textContent = `${adim} / ${S.adim.length - 1}`; $("geri").disabled = !adim; $("ileri").disabled = adim === S.adim.length - 1;
+  $("say").textContent = `${adim} / ${S.adim.length - 1}`; $("adimad").textContent = ` · ${a.ad}`; $("geri").disabled = !adim; $("ileri").disabled = adim === S.adim.length - 1;
   history.replaceState(null, "", `#${S.id}-${adim}`);
 }
 
@@ -117,31 +183,90 @@ async function sec(id, n = 0) {
   const [dis, yn] = /^\d+_[ke]$/.test(S.id) ? S.id.split("_") : []; if (yn) yontem = yn;
   document.querySelectorAll("#seriler button").forEach(x => x.setAttribute("aria-pressed", x.dataset.id ? x.dataset.id === S.id : x.dataset.dis ? x.dataset.dis === dis : !!dis && x.dataset.yontem === yontem));
   const arka = S.id.replace(/\D+/, "").slice(1, 2) > 3 || /kopru_4/.test(S.id);
-  YON[0][0] = arka ? "Bukkal" : "Labial"; YON[1][0] = arka ? "Okluzal" : "İnsizal"; YON[2][0] = S.ust ? "Palatinal" : "Lingual";
-  [...$("yonler").children].forEach((x, k) => x.textContent = YON[k][0]);
+  YON[0][0] = arka ? "Bukkal" : "Labial"; YON[1][0] = arka ? "Oklüzal" : "İnsizal"; YON[2][0] = S.ust ? "Palatinal" : "Lingual";
+  [...$("yonler").children].forEach((x, k) => { const t = YON[k][0]; x.title = t; x.setAttribute("aria-label", t); x.children[0].textContent = t; x.children[1].textContent = !arka && !S.ust && t[0] === "L" ? t.slice(0, 2) : t[0]; });   // alt on diste Labial/Lingual: La, Li
+  $("tag").textContent = S.ad;
   bak(0); goster(n);
 }
 
 function boyut() { const w = canvas.clientWidth, h = canvas.clientHeight; rnd.setSize(w, h, false); kam.aspect = w / h; kam.updateProjectionMatrix(); ctl.handleResize(); }
 new ResizeObserver(boyut).observe(canvas);
-(function ciz() { requestAnimationFrame(ciz); ctl.update(); rnd.render(sahne, kam); })();
-YON.forEach((y, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = y[0]; b.onclick = () => bak(i); $("yonler").append(b); });
-{ // tam ekran: once tarayicinin kendi tam ekrani; yoksa ya da reddedilirse sayfayi kaplayan sinif
-  const sh = document.querySelector(".sahne"), fs = () => document.fullscreenElement || document.webkitFullscreenElement;
-  const isaret = () => $("tam").setAttribute("aria-pressed", !!fs() || sh.classList.contains("tam"));
-  const kapla = a => { sh.classList.toggle("tam", a); document.body.classList.toggle("kilit", a); isaret(); };
-  $("tam").onclick = () => {
+(function ciz() {
+  requestAnimationFrame(ciz); ctl.update(); rnd.render(sahne, kam);
+  // olcek cubugu: hedef uzakligindaki 1 mm kac piksel; cubuk en az 40 px olacak yuvarlak boy secilir
+  const ppm = canvas.clientHeight / (2 * kam.position.distanceTo(ctl.target) * Math.tan(kam.fov * Math.PI / 360));
+  const mm = [1, 2, 5, 10, 20, 50].find(m => m * ppm >= 40) || 100, t = mm + " mm";
+  $("olcek").style.width = mm * ppm + "px"; if ($("olcekmm").textContent !== t) $("olcekmm").textContent = t;
+})();
+YON.forEach((y, i) => { const b = document.createElement("button"); b.type = "button"; b.innerHTML = '<span class="fl"></span><span class="ab" aria-hidden="true"></span>'; b.onclick = () => bak(i); $("yonler").append(b); });
+{ // tam ekran: once tarayicinin kendi tam ekrani; yoksa ya da reddedilirse (iPhone) sayfayi kaplayan sinif
+  const A = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+  const K = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+  const sh = document.querySelector(".sahne"), dg = $("tam"), fs = () => document.fullscreenElement || document.webkitFullscreenElement;
+  const isaret = () => { const a = !!fs() || sh.classList.contains("full"); dg.innerHTML = a ? K : A; dg.setAttribute("aria-pressed", a); dg.title = a ? "Tam ekrandan çık" : "Tam ekran"; dg.setAttribute("aria-label", dg.title); };
+  const kapla = a => { sh.classList.toggle("full", a); document.body.classList.toggle("lock", a); isaret(); };
+  dg.onclick = () => {
     if (fs()) return (document.exitFullscreen || document.webkitExitFullscreen).call(document);
-    if (sh.classList.contains("tam")) return kapla(false);
-    const r = sh.requestFullscreen || sh.webkitRequestFullscreen;
-    if (!r) return kapla(true);
-    try { const p = r.call(sh); if (p && p.catch) p.catch(() => kapla(true)); } catch (e) { kapla(true); }
+    if (sh.classList.contains("full")) return kapla(false);
+    const r = sh.requestFullscreen || sh.webkitRequestFullscreen, yedek = () => { if (!fs()) kapla(true); };
+    if (!r) return yedek();
+    try { const p = r.call(sh); if (p && p.catch) p.catch(yedek); } catch (e) { yedek(); } setTimeout(yedek, 500);   // istek yanitsiz kalirsa
   };
   addEventListener("fullscreenchange", isaret); addEventListener("webkitfullscreenchange", isaret);
   addEventListener("keydown", e => { if (e.key === "Escape") kapla(false); });
+  isaret();
 }
 $("geri").onclick = () => goster(adim - 1); $("ileri").onclick = () => goster(adim + 1);
-addEventListener("keydown", e => { if (e.key === "ArrowRight") goster(adim + 1); else if (e.key === "ArrowLeft") goster(adim - 1); });
+addEventListener("keydown", e => { if (document.querySelector(".tour")) return; if (e.key === "ArrowRight") goster(adim + 1); else if (e.key === "ArrowLeft") goster(adim - 1); });
+
+// tanitim turu: ilk ziyarette kendiliginden, sonra "Nasil kullanilir?" dugmesiyle
+const TUR = [
+  [".disler", "Diş seçimi", "Mumlanacak dişi seçin."],
+  [".yontem", "Yöntem", "Kazıyarak: güdüğün üstüne mum blok yapılır, fazlası kazınır. Ekleyerek: mum parça parça eklenir; arka dişte koni, ön dişte çerçeve ile."],
+  ["#seriler > .secim", "Köprü", "Üç üyeli köprünün mumlamasını adım adım gösterir."],
+  ["#yonler", "Bakış yönü", "Dokununca kamera o yüze döner."],
+  ["canvas#view", "Döndürme ve yakınlaştırma", "Yatay sürükleyince model dik ekseni çevresinde döner. Dikey sürükleyince öne ya da arkaya devrilir; oklüzalin ötesine de geçer. Model yana yatmaz. Telefonda iki parmakla yakınlaştırın ve kaydırın; bilgisayarda tekerlek ve sağ tık kullanın."],
+  [".pager", "Adımlar arasında geçiş", "Oklarla bir önceki ya da sonraki adıma geçin. Klavyede sol ve sağ ok tuşları da çalışır."],
+  ["#tam", "Tam ekran", "Modeli tam ekranda açar. Yön düğmeleri sağ kenara geçer, altta adımın adı yazar."],
+  [".scale", "Ölçek", "Çubuğun boyu yazan ölçü kadardır; yakınlaştırdıkça değişir."],
+  ["#aciklama", "Adım açıklaması", "Adımda ne yapıldığı, nasıl yapıldığı ve neyin kontrol edileceği yazar."],
+  ["#adimlar", "Adım listesi", "Bir adıma dokunun; model o adıma geçer. Sıfırıncı adım boş güdüktür."],
+  [".renkler", "Renkler", "Sarı güdük, mavi mum, kırmızı bağlantıdır."],
+];
+function tur() {
+  const steps = TUR.filter(([sel]) => { const e = document.querySelector(sel); return e && !e.hidden && e.getClientRects().length; });
+  if (!steps.length || document.querySelector(".tour")) return;
+  const root = document.createElement("div"); root.className = "tour"; root.setAttribute("role", "dialog"); root.setAttribute("aria-modal", "true");
+  root.innerHTML = `<div class="spot"></div><div class="card" aria-live="polite"><button type="button" class="skip">Kapat</button><h4></h4><p></p><div class="nav"><span class="n"></span><button type="button" class="back">Geri</button><button type="button" class="go">İleri</button></div></div>`;
+  document.body.appendChild(root);
+  const spot = root.querySelector(".spot"), card = root.querySelector(".card"), back = root.querySelector(".back"), go = root.querySelector(".go");
+  let i = 0;
+  // kart hedefin altina, sigmazsa ustune konur. Ikisine de sigmiyorsa once sayfa kaydirilip hedef serit altina alinir;
+  // yine sigmiyorsa kart ekranin ust ya da alt kenarina, hedefi en az orten tarafa konur.
+  const SERIT = 52;
+  const place = kaydir => {
+    const el = document.querySelector(steps[i][0]); let r = el.getBoundingClientRect(); const pad = 6;
+    const sigar = () => r.bottom + pad + 12 + card.offsetHeight <= innerHeight - 12 || r.top - pad - 12 - card.offsetHeight >= 12;
+    if (kaydir === true && !sigar()) { scrollBy(0, r.top - SERIT - 18); r = el.getBoundingClientRect(); }
+    Object.assign(spot.style, { left: r.left - pad + "px", top: r.top - pad + "px", width: r.width + 2 * pad + "px", height: r.height + 2 * pad + "px" });
+    const cw = card.offsetWidth, ch = card.offsetHeight, vw = innerWidth, vh = innerHeight, m = 12;
+    let top = r.bottom + pad + m; if (top + ch > vh - m) top = r.top - pad - m - ch;
+    if (top < m) top = (m + ch - r.top) <= (r.bottom - (vh - ch - m)) ? m : vh - ch - m;
+    card.style.top = top + "px"; card.style.left = Math.min(vw - cw - m, Math.max(m, r.left + r.width / 2 - cw / 2)) + "px";
+  };
+  const show = () => {
+    const [sel, h, t] = steps[i]; card.querySelector("h4").textContent = h; card.querySelector("p").textContent = t;
+    card.querySelector(".n").textContent = `${i + 1} / ${steps.length}`; back.hidden = i === 0; go.textContent = i === steps.length - 1 ? "Bitir" : "İleri";
+    document.querySelector(sel).scrollIntoView({ block: "center", behavior: "instant" }); requestAnimationFrame(() => place(true)); go.focus();
+  };
+  const yerles = () => place();
+  const end = () => { root.remove(); removeEventListener("resize", yerles); removeEventListener("scroll", yerles); removeEventListener("keydown", key); try { localStorage.setItem("mum-tur-v1", "1"); } catch (e) {} };
+  const key = e => { if (e.key === "Escape") end(); else if (e.key === "ArrowRight") next(); else if (e.key === "ArrowLeft" && i) { i--; show(); } };
+  const next = () => { if (i < steps.length - 1) { i++; show(); } else end(); };
+  go.onclick = next; back.onclick = () => { i--; show(); }; root.querySelector(".skip").onclick = end;
+  addEventListener("resize", yerles); addEventListener("scroll", yerles, { passive: true }); addEventListener("keydown", key); show();
+}
+$("yardim").onclick = tur;
 
 Promise.all([fetch("data/manifest.json", { cache: "no-cache" }).then(r => r.json()), fetch("data/metin.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : {}).catch(() => ({}))]).then(([m, mt]) => {
   M = m; METIN = mt;
@@ -155,5 +280,6 @@ Promise.all([fetch("data/manifest.json", { cache: "no-cache" }).then(r => r.json
   for (const s of m.seri.filter(s => s.grup === "Köprü")) { const b = el("button", "", s.ad); b.type = "button"; b.dataset.id = s.id; b.onclick = () => sec(s.id); kk.append(b); }
   $("seriler").append(el("p", "grup", "Tek kron"), dk, yk, el("p", "grup", "Köprü"), kk);
   const [, id, n] = location.hash.match(/^#(.+)-(\d+)$/) || []; sec(id, +n || 0);
+  try { if (!localStorage.getItem("mum-tur-v1")) setTimeout(tur, 800); } catch (e) {}
 }).catch(e => { $("adimlar").innerHTML = `<li class="soluk">Veri yüklenemedi (${e.message}).</li>`; });
 </script>
