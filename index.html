@@ -4,6 +4,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mum Modelaj</title>
 <meta name="description" content="Kron ve köprü mum modelajı, adım adım 3B.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Diş için açık araçlar">
+<meta property="og:title" content="Mum modelaj">
+<meta property="og:description" content="Kron ve köprü mum modelajı, adım adım 3B.">
+<meta property="og:url" content="https://e-belek.github.io/mum-modelaj/">
+<meta property="og:image" content="https://e-belek.github.io/mum-modelaj/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#211e30">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='1' y='1' width='22' height='22' rx='6' fill='%23ffcf3f' stroke='%23141414' stroke-width='2'/%3E%3Ctext x='12' y='16.5' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='12' letter-spacing='-.6' fill='%23141414'%3Eeb%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/ortak/tasarim.css">
@@ -193,7 +203,7 @@ function goster(n) {
   [...$("adimlar").children].forEach((li, k) => li.firstChild.setAttribute("aria-pressed", k === adim));
   const x = METIN[a.ad], kutu = $("aciklama"); kutu.hidden = !x;   // metni olmayan adimda kutu gizlenir
   if (x) { kutu.innerHTML = "<h2></h2><h3>Ne yapılır</h3><p></p><h3>Nasıl</h3><p></p><h3>Kontrol</h3><p></p>"; [`${adim}. ${a.ad}`, , x.ne, , x.nasil, , x.kontrol].forEach((y, k) => { if (y) kutu.children[k].textContent = y; }); }
-  $("say").textContent = `${adim} / ${S.adim.length - 1}`; $("adimad").textContent = ` · ${a.ad}`; $("geri").disabled = !adim; $("ileri").disabled = adim === S.adim.length - 1;
+  $("say").textContent = `${adim} / ${S.adim.length - 1}`; $("adimad").textContent = ` - ${a.ad}`; $("geri").disabled = !adim; $("ileri").disabled = adim === S.adim.length - 1;
   history.replaceState(null, "", `#${S.id}-${adim}`);
 }
 
