@@ -93,7 +93,9 @@ body.lock { overflow: hidden; }
 .tour .nav button.go { background: var(--kimlik); color: var(--murekkep); }
 .tour .nav button:focus-visible { outline: 2px solid var(--yazi); outline-offset: 2px; }
 .tour .skip { position: absolute; top: 8px; right: 10px; border: 0; background: none; color: var(--soluk); font: inherit; font-size: var(--k2); cursor: pointer; }
-@media (max-width: 560px) { .seg button { padding: 0 4px; } .sahne:not(.full):not(:fullscreen) .faces { order: 6; flex-basis: 100%; max-width: none; } }
+/* telefonda yonler ve tam ekran tek satirda: iki satir modelin ustunu kapatiyordu */
+@media (max-width: 560px) { .bar { flex-wrap: nowrap; gap: 6px; } .seg button { flex: 1 1 auto; padding: 0 2px; height: 34px; font-size: clamp(10px, 3.2vw, 12px); letter-spacing: -0.02em; } .icon { width: 44px; height: 44px; }
+  .sahne:not(.full):not(:fullscreen) .faces { flex: 1 1 0; max-width: none; } }
 .renkler { font: 500 var(--k1) var(--f-mono); color: var(--soluk); display: flex; flex-wrap: wrap; gap: 4px 12px; }
 .renkler i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; border: 1px solid var(--cizgi); }
 @media (max-width: 860px) { .app { grid-template-columns: 1fr; } .sahne { min-height: 0; height: 58vh; }
