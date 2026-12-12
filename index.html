@@ -128,10 +128,10 @@ const RENK = { et: 0xe58c91, dis: 0xede6cc, guduk: 0xe6b840, mum: 0x5b84d6, bag:
 const YON = [["Bukkal", 0, 20], ["Oklüzal", 0, 80], ["Lingual", 180, 25], ["Mezial", -90, 15], ["Distal", 90, 15]];   // ad, bukkalden donus, okluzale yukselme (derece)
 const canvas = $("view"), rnd = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
 rnd.setPixelRatio(Math.min(devicePixelRatio, 2));
-const sahne = new THREE.Scene(), kam = new THREE.PerspectiveCamera(30, 1, 1, 500), isik = new THREE.DirectionalLight(0xffffff, 0.75);
+const sahne = new THREE.Scene(), kam = new THREE.PerspectiveCamera(30, 1, 1, 500), isik = new THREE.DirectionalLight(0xffffff, 0.5);
 // isik kameraya bagli ve hedefi de kamerada: hangi yonden, ne kadar yakindan bakilirsa bakilsin yuzey ayni aydinlanir.
 // (Gok/yer isigi ust dislerin okluzalini karartiyordu; isik hedefi dunya merkezinde kaldigi icin yakin bakista isik yandan geliyordu.)
-sahne.add(new THREE.AmbientLight(0xffffff, 0.62), kam); kam.add(isik, isik.target); isik.position.set(-0.4, 0.6, 1); isik.target.position.set(0, 0, 0);
+sahne.add(new THREE.AmbientLight(0xffffff, 0.5)   /* toplam 1: fazlasi yuzeyi beyaza yakiyordu */, kam); kam.add(isik, isik.target); isik.position.set(-0.4, 0.6, 1); isik.target.position.set(0, 0, 0);
 // iki eksenli dondurme: yatay surukleme dik eksen (U) cevresinde, dikey surukleme sinirsiz devrilme.
 // Yana yatma ekseni yok (ufuk egilmez), kutupta kilit yok. Yakinlastirma ve kaydirma TrackballControls'ta kalir.
 function ikiEksen(cam, ctl, dom, U, E1) {
