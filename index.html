@@ -68,7 +68,7 @@ h1 { font-size: 28px; }
 .tag b { font: inherit; color: var(--kimlik); margin-right: 8px; }   /* numara site renginde yazi */
 .tag { display: none; flex: 1 1 auto; min-width: 0; order: 1; font: 800 1.1rem var(--f); letter-spacing: -0.02em; padding: 4px 0 4px 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
 .ab, #adimad, #tagad { display: none; } #tagad { font: 600 var(--k2) var(--f); letter-spacing: 0; color: var(--soluk); margin-top: 12px; white-space: normal; }
-.sahne.full .tag, .sahne:fullscreen .tag { display: block; }
+.sahne.full .tag, .sahne:fullscreen .tag { display: block; flex: 0 1 auto; margin-right: auto; padding: 8px 11px; border-radius: 9px; background: rgba(21, 20, 31, 0.82); }   /* koyu kutu: baslik modelin ustune gelince de okunur (olcek kutusuyla ayni) */
 .sahne.full #adimad, .sahne:fullscreen #adimad { display: inline; }
 .sahne.full .faces, .sahne:fullscreen .faces { position: fixed; right: max(10px, env(safe-area-inset-right, 0px)); top: 50%; transform: translateY(-50%); flex-direction: column; max-width: none; }
 .sahne.full .faces button, .sahne:fullscreen .faces button { width: 40px; height: 40px; flex: none; padding: 0; }
@@ -107,7 +107,7 @@ body.lock { overflow: hidden; }
 /* telefonda yonler ve tam ekran tek satirda: iki satir modelin ustunu kapatiyordu */
 @media (max-width: 560px) { .bar { flex-wrap: nowrap; gap: 6px; } .seg button { flex: 1 1 auto; padding: 0 2px; height: 34px; font-size: clamp(10px, 3.2vw, 12px); letter-spacing: -0.02em; } .icon { width: 44px; height: 44px; }
   .sahne:not(.full):not(:fullscreen) .faces { flex: 1 1 0; max-width: none; } }
-.renkler { font: 500 var(--k1) var(--f-mono); color: var(--soluk); display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.renkler { font: 500 var(--k1) var(--f-mono); color: var(--soluk); display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 0 8px; }   /* 8 px iceride: alt bilgi yazisiyla ayni hiza */
 .renkler i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; border: 1px solid var(--cizgi); }
 @media (max-width: 860px) { .app { grid-template-columns: 1fr; } .sahne { min-height: 0; height: 58vh; }
   /* telefonda sira: dis secimi, goruntuleyici, aciklama ve adimlar */
@@ -130,7 +130,7 @@ body.lock { overflow: hidden; }
     <div class="pager"><button type="button" id="geri" aria-label="Önceki adım">‹</button><span><span id="say"></span><span id="adimad"></span></span><button type="button" id="ileri" aria-label="Sonraki adım">›</button></div>
   </div>
 </div>
-<footer class="altbilgi">Modeller: University of Dundee, School of Dentistry (CC BY). Sağ taraf köprüleri sol taraf modelinin aynasıdır.</footer>
+<footer class="altbilgi">Modeller: <a href="https://sketchfab.com/DundeeDental">University of Dundee, School of Dentistry</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY</a>). Sağ taraf köprüleri sol taraf modelinin aynasıdır.</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/TrackballControls.js"></script>
 <script>
@@ -168,7 +168,7 @@ function ikiEksen(cam, ctl, dom, U, E1) {
 }
 const ctl = new THREE.TrackballControls(kam, canvas); ctl.staticMoving = true; ctl.panSpeed = 0.6; ctl.zoomSpeed = 1.2; ctl.minDistance = 25; ctl.maxDistance = 250;
 ikiEksen(kam, ctl, canvas, new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1));
-canvas.addEventListener("pointerdown", () => [...$("yonler").children].forEach(b => b.setAttribute("aria-pressed", false)));   // elle cevirince yon dugmesi secimden cikar
+canvas.addEventListener("pointerdown", () => [...$("yonler").children].forEach(b => b.setAttribute("aria-pressed", false)) || (an && an.up1 && kam.up.copy(an.up1), an = null));   // elle cevirince yon dugmesi secimden cikar, kayma durur
 const taban = new THREE.Group(), mum = new THREE.Group(); sahne.add(taban, mum);
 let M, S, buf, adim = 0, METIN = {}, yontem = "k"; const onbellek = new Map();
 
@@ -201,12 +201,34 @@ function parca(p, saydam) {
 }
 const bosalt = g => { for (const m of [...g.children]) { m.geometry.dispose(); m.material.dispose(); g.remove(m); } };
 
-function bak(i) {   // kamera: bukkal yonden, ark boyunca (dikey eksen cevresinde) donup okluzale dogru yukselir
+// Kamera yeni yone 350 ms'de kayar (dis dizimi sitesiyle ayni mantik): yatayda doner, yukseklik ayri gecer; karsi yone on taraftan dolasir.
+// Yukari yonu degisince (okluzale giris, cikis) kameranin yonelimi dondurulur. Aninda gecer: seri degisimi, "hareketi azalt" ayari.
+let an = null; const sonUp = new THREE.Vector3(0, 1, 0);
+function yerles(h, o1, hemen) {
+  const o0 = kam.position.clone().sub(ctl.target);
+  if (!hemen && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    an = { t0: performance.now(), h0: ctl.target.clone(), h1: h.clone(), o0, o1 };
+    if (!kam.up.equals(sonUp)) { an.q0 = kam.quaternion.clone(); an.q1 = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(o1, new THREE.Vector3(), kam.up)); an.up1 = kam.up.clone(); }
+    else {
+      const s0 = an.s0 = new THREE.Spherical().setFromVector3(o0), s1 = an.s1 = new THREE.Spherical().setFromVector3(o1), T = 2 * Math.PI;
+      an.dt = ((s1.theta - s0.theta) % T + 3 * Math.PI) % T - Math.PI;
+    }
+  } else { an = null; ctl.target.copy(h); kam.position.copy(h).add(o1); ctl.update(); }
+  sonUp.copy(kam.up);
+}
+function kay() {
+  if (!an) return; let k = Math.min(1, (performance.now() - an.t0) / 350); const u = an.o0.length() + (an.o1.length() - an.o0.length()) * k, bitti = k === 1; k = k * k * (3 - 2 * k);
+  ctl.target.lerpVectors(an.h0, an.h1, k);
+  if (an.q0) { const q = an.q0.clone().slerp(an.q1, k); kam.up.set(0, 1, 0).applyQuaternion(q); kam.position.set(0, 0, u).applyQuaternion(q).add(ctl.target); if (bitti) kam.up.copy(an.up1); }
+  else kam.position.setFromSphericalCoords(u, an.s0.phi + (an.s1.phi - an.s0.phi) * k, an.s0.theta + an.dt * k).add(ctl.target);
+  if (bitti) an = null;
+}
+function bak(i, hemen) {   // kamera: bukkal yonden, ark boyunca (dikey eksen cevresinde) donup okluzale dogru yukselir
   const [, az, el] = YON[i], o = new THREE.Vector3(...S.orta), y = S.ust ? -1 : 1;
   const d = new THREE.Vector3(...S.bak).applyAxisAngle(new THREE.Vector3(0, 1, 0), az * Math.PI / 180 * (S.ayna ? -1 : 1));
   const e = el * Math.PI / 180; d.multiplyScalar(Math.cos(e)).add(new THREE.Vector3(0, y * Math.sin(e), 0));
-  o.y += y * 4; ctl.target.copy(o); if (el > 70) kam.up.set(-S.bak[0], 0, -S.bak[2]); else kam.up.set(0, 1, 0);   // okluzalden bakarken ust kenar lingual
-  kam.position.copy(o).addScaledVector(d, 95); ctl.update();
+  o.y += y * 4; if (el > 70) kam.up.set(-S.bak[0], 0, -S.bak[2]); else kam.up.set(0, 1, 0);   // okluzalden bakarken ust kenar lingual
+  yerles(o, d.multiplyScalar(95), hemen);
   [...$("yonler").children].forEach((b, k) => b.setAttribute("aria-pressed", k === i));
 }
 
@@ -233,13 +255,13 @@ async function sec(id, n = 0) {
   YON[0][0] = arka ? "Bukkal" : "Labial"; YON[1][0] = arka ? "Oklüzal" : "İnsizal"; YON[2][0] = S.ust ? "Palatinal" : "Lingual";
   [...$("yonler").children].forEach((x, k) => { const t = YON[k][0]; x.title = t; x.setAttribute("aria-label", t); x.children[0].textContent = t; x.children[1].textContent = !arka && !S.ust && t[0] === "L" ? t.slice(0, 2) : t[0]; });   // alt on diste Labial/Lingual: La, Li
   { const [, no, ad] = S.ad.match(/^([\d–-]+)[\s·]*(.*)$/) || [, "", S.ad]; $("tag").innerHTML = (no && `<b>${no}</b>`) + ad.charAt(0).toLocaleUpperCase("tr") + ad.slice(1); }   // "21 · kazıyarak" -> hap 21 + Kazıyarak
-  bak(0); goster(n);
+  bak(0, true); goster(n);
 }
 
 function boyut() { const w = canvas.clientWidth, h = canvas.clientHeight; rnd.setSize(w, h, false); kam.aspect = w / h; kam.updateProjectionMatrix(); ctl.handleResize(); }
 new ResizeObserver(boyut).observe(canvas);
 (function ciz() {
-  requestAnimationFrame(ciz); ctl.update(); rnd.render(sahne, kam);
+  requestAnimationFrame(ciz); kay(); ctl.update(); rnd.render(sahne, kam);
   // olcek cubugu: hedef uzakligindaki 1 mm kac piksel; cubuk en az 40 px olacak yuvarlak boy secilir
   const ppm = canvas.clientHeight / (2 * kam.position.distanceTo(ctl.target) * Math.tan(kam.fov * Math.PI / 360));
   const mm = [1, 2, 5, 10, 20, 50].find(m => m * ppm >= 40) || 100, t = mm + " mm";
