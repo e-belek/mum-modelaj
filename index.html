@@ -52,6 +52,8 @@ h1 { font-size: 28px; }
 .seg, .icon, .pager { background: var(--panel); border: 2px solid var(--cizgi); border-radius: var(--r-kucuk); box-shadow: 3px 3px 0 var(--golge); }
 .seg { display: flex; gap: 2px; padding: 3px; min-width: 0; box-sizing: border-box; }
 .faces { order: 3; flex: 1 1 auto; max-width: 430px; }
+.sahne:not(.full):not(:fullscreen) .faces { max-width: none; }   /* ust satir bosluksuz: yonler kalan genisligi doldurur */
+.sahne:not(.full):not(:fullscreen) .bar > .icon { height: auto; align-self: stretch; }   /* yukseklik yandaki dugme sirasindan gelir */
 .seg button { flex: 1 1 0; min-width: 0; height: 40px; padding: 0 9px; border: 0; background: transparent; border-radius: 8px; cursor: pointer;
   font: 800 var(--k2) var(--f); color: var(--yazi); white-space: nowrap; }
 .seg button:hover, .icon:hover, .pager button:hover { background: var(--wax-soft); }
@@ -290,14 +292,14 @@ addEventListener("keydown", e => { if (document.querySelector(".tour")) return; 
 
 // tanitim turu: ilk ziyarette kendiliginden, sonra "Nasil kullanilir?" dugmesiyle
 const TUR = [
-  [".disler", "Diş seçimi", "Mumlanacak dişi seçin."],
+  [".disler", "Diş seçimi", "Modelajı yapılacak dişi seçin."],
   [".yontem", "Yöntem", "Kazıyarak: dayın üstüne mum blok yapılır, fazlası kazınır. Ekleyerek: mum parça parça eklenir; arka dişte koni, ön dişte çerçeve ile."],
-  ["#seriler > .secim", "Köprü", "Üç üyeli köprünün mumlamasını adım adım gösterir."],
+  ["#seriler > .secim", "Köprü", "Üç üyeli köprünün mum modelajını adım adım gösterir."],
   ["#yonler", "Bakış yönü", "Dokununca kamera o yüze döner."],
   ["canvas#view", "Döndürme ve yakınlaştırma", "Yatay sürükleyince model dik ekseni çevresinde döner. Dikey sürükleyince öne ya da arkaya devrilir; oklüzalin ötesine de geçer. Model yana yatmaz. Telefonda iki parmakla yakınlaştırın ve kaydırın; bilgisayarda tekerlek ve sağ tık kullanın."],
   [".pager", "Adımlar arasında geçiş", "Oklarla bir önceki ya da sonraki adıma geçin. Klavyede sol ve sağ ok tuşları da çalışır."],
   ["#tam", "Tam ekran", "Modeli tam ekranda açar. Yön düğmeleri sağ kenara geçer, altta adımın adı yazar."],
-  [".scale", "Ölçek", "Çubuğun boyu yazan ölçü kadardır; yakınlaştırdıkça değişir. Çubuğa cetvel tutun. Çubuk yazan boya gelince model gerçek boydadır. Mumladığınız dişi ekrana tutup karşılaştırın."],
+  [".scale", "Ölçek", "Çubuğun boyu yazan ölçü kadardır; yakınlaştırdıkça değişir. Çubuğa cetvel tutun. Çubuk yazan boya gelince model gerçek boydadır. Modelajını yaptığınız dişi ekrana tutup karşılaştırın."],
   ["#aciklama", "Adım açıklaması", "Adımda ne yapıldığı, nasıl yapıldığı ve neyin kontrol edileceği yazar."],
   ["#adimlar", "Adım listesi", "Bir adıma dokunun; model o adıma geçer. Sıfırıncı adım boş daydır."],
   [".renkler", "Renkler", "Sarı day, mavi mum, kırmızı bağlantıdır."],

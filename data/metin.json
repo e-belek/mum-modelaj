@@ -1,6 +1,6 @@
 {
  "Day": {
-  "ne": "Day mumlamaya hazırlanır. Bitim çizgisi işaretlenir. Daya önce lak, sonra ayırıcı sürülür. Karşıt çenenin modeli varsa iki model artikülatöre alınır; oklüzal adımlar ve kapanış kontrolleri karşıt dişe göre yapılır.",
+  "ne": "Day modelaja hazırlanır. Bitim çizgisi işaretlenir. Daya önce lak, sonra ayırıcı sürülür. Karşıt çenenin modeli varsa iki model artikülatöre alınır; oklüzal adımlar ve kapanış kontrolleri karşıt dişe göre yapılır.",
   "nasil": "Bitim çizgisi kalemle çizilir. Lak dayın üstüne ince kat sürülür; bitim çizgisine 1 mm kala bırakılır. Lakın kuruması beklenir. Sonra ayırıcı (ya da çok ince vazelin) fırçayla bütün daya ve bitim çizgisine sürülür, fazlası alınır.",
   "kontrol": "Bitim çizgisi her yerden görünüyor ve üstünde lak yok. Lak kuru ve eşit. Yüzeyde birikmiş ayırıcı ya da vazelin yok; kalın kat mumun oturmasını bozar. Karşıt model yoksa: \"Model kapatılır\" diyen kontroller yapılamaz. Oklüzal biçim komşu dişlerin tüberkül yüksekliğine, marjinal sırtlarına ve oluk hizasına göre kurulur."
  },
@@ -165,7 +165,7 @@
   "kontrol": "Model kapatılır: erken temas yok. Kenar bitim çizgisinde; açıklık ve taşma yok. Kron daydan bozulmadan çıkıyor."
  },
  "Daylar ve dişsiz boşluk": {
-  "ne": "Köprü iki destek diş ve aradaki dişsiz boşluk için yapılır. Daylar mumlamaya hazırlanır.",
+  "ne": "Köprü iki destek diş ve aradaki dişsiz boşluk için yapılır. Daylar modelaja hazırlanır.",
   "nasil": "İki dayda bitim çizgisi kalemle çizilir. Daylara lak sürülür; bitim çizgisine 1 mm kala bırakılır, kuruması beklenir. Sonra daylara ve boşluktaki krete ayırıcı (ya da çok ince vazelin) sürülür.",
   "kontrol": "Bitim çizgileri görünüyor ve üstlerinde lak yok. İki day birbirine paralel; köprü tek yönden yerine oturabilecek."
  },
@@ -174,13 +174,13 @@
   "nasil": "Day erimiş muma daldırılır ya da mum aletle sürülür. Mum bitim çizgisine kadar iner.",
   "kontrol": "Kopingler eşit kalınlıkta. Daydan çıkıyor ve yerine tam oturuyor."
  },
- "Destek kronlar tam kontur mumlanır": {
-  "ne": "İki destek dişin kronu tek kron gibi, son biçimine kadar mumlanır.",
+ "Destek kronlar tam kontur modele edilir": {
+  "ne": "İki destek dişin kronu tek kron gibi, son biçimine kadar modele edilir.",
   "nasil": "Kronlar ayrı ayrı bitirilir. Boşluğa bakan yüzler düz bırakılır; bağlantı buraya gelir.",
   "kontrol": "İki kron komşu dişlerle ve karşıt dişlerle uyumlu. Kapanışta erken temas yok."
  },
- "Pontik ayrı mumlanır, boşluğa yerleştirilir; doku yüzü kretin bukkaline hafif değer": {
-  "ne": "Pontik (gövde) eksik dişin yerine gelen parçadır. Ayrı mumlanır ve boşluğa yerleştirilir.",
+ "Pontik ayrı modele edilir, boşluğa yerleştirilir; doku yüzü kretin bukkaline hafif değer": {
+  "ne": "Pontik (gövde) eksik dişin yerine gelen parçadır. Ayrı modele edilir ve boşluğa yerleştirilir.",
   "nasil": "Pontiğin oklüzal yüzü ve bukkal yüzü komşu dişlere göre biçimlendirilir. Alt yüz (doku yüzü) krete yalnız bukkalde ve hafifçe değer; lingualde kretten uzaklaşır.",
   "kontrol": "Pontik iki kronla aynı hizada. Doku yüzü dışbükey ve düzgün; kreti sıkıştırmıyor. Altı temizlenebilir."
  },
