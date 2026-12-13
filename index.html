@@ -71,6 +71,7 @@ h1 { font-size: 28px; }
 .sahne.full .faces button, .sahne:fullscreen .faces button { width: 40px; height: 40px; flex: none; padding: 0; }
 .sahne.full .faces .fl, .sahne:fullscreen .faces .fl { display: none; }
 .sahne.full .faces .ab, .sahne:fullscreen .faces .ab { display: inline; }
+.faces button:nth-child(2) { order: 1; }   /* ponytail: gorunen sira B L M D O (dis anatomisi ile ayni); YON dizisi indeksle kullanildigi icin yeniden siralanmadi */
 /* tam ekran: tarayici destekliyorsa :fullscreen, desteklemiyorsa (iPhone) .full ile sayfayi kaplar */
 .sahne.full { position: fixed; inset: 0; z-index: 50; width: 100vw; height: 100dvh !important; min-height: 0; border-radius: 0; margin: 0; }
 .sahne:fullscreen { width: 100vw; height: 100vh !important; border-radius: 0; }
@@ -79,9 +80,11 @@ h1 { font-size: 28px; }
 body.lock { overflow: hidden; }
 /* olcek cubugu: boyu yakinlastirmayla degisir */
 /* koyu kutu: olcek modelin (pembe diseti) ustune binince de okunur; kenardan iceride, ekran koruyucu kenarina denk gelmez */
-.scale { position: absolute; right: max(22px, env(safe-area-inset-right, 0px)); bottom: 14px; z-index: 1; padding: 7px 9px; border-radius: 9px; background: rgba(21, 20, 31, 0.82); display: flex; flex-direction: column; align-items: flex-end; gap: 3px; font: 500 var(--k1)/1 var(--f-mono); color: var(--yazi); pointer-events: none; white-space: nowrap; }
+.scale { position: absolute; right: max(10px, env(safe-area-inset-right, 0px)); bottom: 14px; z-index: 1; padding: 7px 9px; border-radius: 9px; background: rgba(21, 20, 31, 0.82); display: flex; flex-direction: column; align-items: flex-end; gap: 3px; font: 500 var(--k1)/1 var(--f-mono); color: var(--yazi); pointer-events: none; white-space: nowrap; }
 .scale i { display: block; height: 7px; box-sizing: border-box; border: 2px solid var(--yazi); border-top: 0; }
 .sahne.full .scale, .sahne:fullscreen .scale { bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+/* dik telefonda tam ekran: olcek dikey, yon dugmeleri sutununun hemen altinda; sayfa oklari uzun adim adinda tum genisligi kaplar, o satira sigmaz */
+@media (max-width: 560px) and (min-height: 521px) { .sahne.full .scale, .sahne:fullscreen .scale { top: calc(50% + 119px); bottom: auto; right: max(16px, env(safe-area-inset-right, 0px)); transform-origin: top right; transform: rotate(-90deg) translateY(-100%); } }
 @media (max-height: 520px) { .sahne.full .scale, .sahne:fullscreen .scale { right: 72px; } }   /* yatay telefonda yon dugmelerinin soluna */   /* tam ekranda adim adinin ustunde */
 /* tanitim turu (dis anatomisi sitesindekiyle ayni): hedef oge aydinlatilir, yaninda kisa aciklama karti */
 .tour { position: fixed; inset: 0; z-index: 60; }
@@ -207,6 +210,7 @@ function goster(n) {
   [...$("adimlar").children].forEach((li, k) => li.firstChild.setAttribute("aria-pressed", k === adim));
   const x = METIN[a.ad], kutu = $("aciklama"); kutu.hidden = !x;   // metni olmayan adimda kutu gizlenir
   if (x) { kutu.innerHTML = "<h2></h2><h3>Ne yapılır</h3><p></p><h3>Nasıl</h3><p></p><h3>Kontrol</h3><p></p>"; [`${adim}. ${a.ad}`, , x.ne, , x.nasil, , x.kontrol].forEach((y, k) => { if (y) kutu.children[k].textContent = y; }); }
+  if ($("adimad").textContent !== ` - ${a.ad}` && !matchMedia("(prefers-reduced-motion: reduce)").matches) $("say").parentNode.animate([{ opacity: 0, transform: "translateY(5px)" }, { opacity: 1, transform: "none" }], 160);   // adim degisince ad kisa gecisle gelir
   $("say").textContent = `${adim} / ${S.adim.length - 1}`; $("adimad").textContent = ` - ${a.ad}`; $("geri").disabled = !adim; $("ileri").disabled = adim === S.adim.length - 1;
   history.replaceState(null, "", `#${S.id}-${adim}`);
 }
