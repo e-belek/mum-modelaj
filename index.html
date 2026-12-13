@@ -341,7 +341,7 @@ Promise.all([fetch("data/manifest.json", { cache: "no-cache" }).then(r => r.json
   M = m; METIN = mt;
   // tek kron: dis dugmeleri + yontem dugmesi (secilen yontem dis degisince korunur); kopruler ayri sirada
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; };
-  const AD = ["santral kesici", "lateral kesici", "kanin", "1. küçük azı", "2. küçük azı", "1. büyük azı", "2. büyük azı"];
+  const AD = ["santral kesici", "lateral kesici", "kanin", "1. premolar", "2. premolar", "1. molar", "2. molar"];
   const disler = [...new Set(m.seri.filter(s => /^\d+_[ke]$/.test(s.id)).map(s => s.id.slice(0, 2)))];
   const dk = el("div", "disler"), yk = el("div", "yontem"), kk = el("div", "secim");
   for (const d of disler) { const b = el("button"); b.type = "button"; b.dataset.dis = d; b.append(el("b", "", d), el("span", "", `${d < 30 ? "Üst" : "Alt"} ${AD[d % 10 - 1]}`)); b.onclick = () => sec(`${d}_${yontem}`); dk.append(b); }
