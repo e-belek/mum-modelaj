@@ -292,15 +292,15 @@ addEventListener("keydown", e => { if (document.querySelector(".tour")) return; 
 
 // tanitim turu: ilk ziyarette kendiliginden, sonra "Nasil kullanilir?" dugmesiyle
 const TUR = [
-  [".disler", "Diş seçimi", "Modelajı yapılacak diş seçilir."],
-  [".yontem", "Yöntem", "Kazıyarak: dayın üstüne mum blok yapılır, fazlası kazınır. Ekleyerek: mum parça parça eklenir; arka dişte koni, ön dişte çerçeve ile."],
+  [".disler", "Diş seçimi", "Modelajı gösterilecek dişi seçer."],
+  [".yontem", "Yöntem", "Modelaj yöntemini seçer. Kazıyarak: dayın üstüne mum blok yapılır, fazlası kazınır. Ekleyerek: mum parça parça eklenir; arka dişte koni, ön dişte çerçeve ile."],
   ["#seriler > .secim", "Köprü", "Üç üyeli köprünün mum modelajını adım adım gösterir."],
   ["#yonler", "Bakış yönü", "Dokununca kamera o yüze döner."],
-  ["canvas#view", "Döndürme ve yakınlaştırma", "Yatay sürükleyince model dik ekseni çevresinde döner. Dikey sürükleyince öne ya da arkaya devrilir; oklüzalin ötesine de geçer. Model yana yatmaz. Telefonda iki parmakla yakınlaştırılır ve kaydırılır; bilgisayarda tekerlek ve sağ tık kullanılır."],
-  [".pager", "Adımlar arasında geçiş", "Oklarla bir önceki ya da sonraki adıma geçilir. Klavyede sol ve sağ ok tuşları da çalışır."],
+  ["canvas#view", "Döndürme ve yakınlaştırma", "Yatay sürükleyince model dik ekseni çevresinde döner. Dikey sürükleyince öne ya da arkaya devrilir; oklüzalin ötesine de geçer. Model yana yatmaz. Telefonda iki parmak yakınlaştırır ve kaydırır; bilgisayarda tekerlek yakınlaştırır, sağ tık kaydırır."],
+  [".pager", "Adımlar arasında geçiş", "Oklar bir önceki ya da sonraki adımı açar. Klavyede sol ve sağ ok tuşları da çalışır."],
   ["#tam", "Tam ekran", "Modeli tam ekranda açar. Yön düğmeleri sağ kenara geçer, altta adımın adı yazar."],
-  [".scale", "Ölçek", "Çubuğun boyu yazan ölçü kadardır; yakınlaştırdıkça değişir. Çubuğa cetvel tutulur. Çubuk yazan boya gelince model gerçek boydadır. Modelajı yapılan diş ekrana tutulup karşılaştırılır."],
-  ["#aciklama", "Adım açıklaması", "Adımda ne yapıldığı, nasıl yapıldığı ve neyin kontrol edileceği yazar."],
+  [".scale", "Ölçek", "Çubuğun boyu yazan ölçü kadardır; yakınlaştırdıkça değişir. Cetvelle ölçülen çubuk yazan boydaysa model gerçek boyda görünür; bu boyda ekran, modelajı yapılan dişle karşılaştırmaya yarar."],
+  ["#aciklama", "Adım açıklaması", "Adımda ne yapıldığını, nasıl yapıldığını ve neyin kontrol edileceğini gösterir."],
   ["#adimlar", "Adım listesi", "Bir adıma dokununca model o adıma geçer. Sıfırıncı adım boş daydır."],
   [".renkler", "Renkler", "Sarı day, mavi mum, kırmızı bağlantıdır."],
 ];
