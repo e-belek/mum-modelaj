@@ -116,11 +116,10 @@ body.lock { overflow: hidden; }
   .yan { display: contents; } .aciklama, .adimlar, .renkler { order: 1; } }
 </style>
 <header class="serit"><a class="ev" href="/" aria-label="Ana sayfa">eb</a><a class="site" href="./">mum-modelaj</a>
-  <nav></nav><button class="tema-dugme" onclick="tema()">tema</button></header>
+  <nav></nav><button type="button" class="yardim-dugme" id="yardim" title="Nasıl kullanılır?" aria-label="Nasıl kullanılır?">?</button><button class="tema-dugme" onclick="tema()">tema</button></header>
 <div class="app">
   <div class="yan">
     <div class="panel" id="seriler"></div>
-    <button type="button" class="dugme kucuk ikincil" id="yardim" style="justify-self:start">Nasıl kullanılır?</button>
     <div class="panel aciklama" id="aciklama" aria-live="polite" hidden></div>
     <ol class="adimlar" id="adimlar"></ol>
     <p class="renkler"><span><i style="background:#e6b840"></i>day</span><span><i style="background:#5b84d6"></i>mum</span><span><i style="background:#d9402f"></i>bağlantı</span></p>
