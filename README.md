@@ -1,6 +1,6 @@
 # Mum Modelaj
 
-Kron ve köprü mum modelajı, adım adım 3B. Diş Protez Teknolojisi programı için hazırlanmıştır.
+Kron ve köprüde kazıyarak ve ekleyerek mum modelajı. Diş Protez Teknolojisi programı için hazırlanmıştır.
 
 Site: https://e-belek.github.io/mum-modelaj/
 
