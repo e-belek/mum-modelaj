@@ -193,11 +193,29 @@ function yumusakNormal(pos, idx, tur = 3) {
   }
   return n;
 }
+// model kaidesi: her kose, yalniz bu yuze yakin (40 dereceden az egik) komsu yuzlerin alan agirlikli ortalamasini alir.
+// Kesik yuzler duz, kenarlar keskin olur; yelpaze ucgenli yuzde golge cizgisi kalmaz.
+function kirik(g, ck = Math.cos(40 * Math.PI / 180)) {
+  const pos = g.attributes.position.array, ix = g.index.array, nf = ix.length / 3, F = new Float32Array(ix.length), K = new Map();
+  const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
+  for (let f = 0; f < nf; f++) {
+    a.fromArray(pos, ix[3*f] * 3); b.fromArray(pos, ix[3*f+1] * 3).sub(a); c.fromArray(pos, ix[3*f+2] * 3).sub(a); b.cross(c);   // alan agirlikli
+    F.set([b.x, b.y, b.z], 3 * f); for (let k = 0; k < 3; k++) { const v = ix[3*f+k]; if (!K.has(v)) K.set(v, []); K.get(v).push(f); }
+  }
+  const P = new Float32Array(ix.length * 3), N = new Float32Array(ix.length * 3), u = new THREE.Vector3(), w = new THREE.Vector3(), t = new THREE.Vector3();
+  for (let f = 0; f < nf; f++) {
+    u.fromArray(F, 3 * f).normalize();
+    for (let k = 0; k < 3; k++) { const v = ix[3*f+k], i = (3 * f + k) * 3;
+      t.set(0, 0, 0); for (const h of K.get(v)) { w.fromArray(F, 3 * h); if (w.clone().normalize().dot(u) > ck) t.add(w); } t.normalize();
+      for (let j = 0; j < 3; j++) { P[i+j] = pos[v*3+j]; N[i+j] = t.getComponent(j); } }
+  }
+  g.setIndex(null); g.setAttribute("position", new THREE.BufferAttribute(P, 3)); g.setAttribute("normal", new THREE.BufferAttribute(N, 3));
+}
 function parca(p, saydam) {
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(buf, p.pos, p.nv * 3), 3));
   g.setIndex(new THREE.BufferAttribute(new Uint16Array(buf, p.idx, p.ni), 1));
-  g.setAttribute("normal", new THREE.BufferAttribute(yumusakNormal(g.attributes.position.array, g.index.array), 3));
+  if (p.renk === "et") kirik(g); else g.setAttribute("normal", new THREE.BufferAttribute(yumusakNormal(g.attributes.position.array, g.index.array), 3));   // model kaidesi: taban ve yan yuz kenarinda yumusatma ucgen golge yapar
   const cam = saydam && p.renk === "mum";   // baglanti adimlarinda mum yari saydam: baglantinin yeri gorunsun
   return new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: RENK[p.renk], roughness: 0.65, metalness: 0, side: THREE.DoubleSide, transparent: cam, opacity: cam ? 0.4 : 1, depthWrite: !cam }));
 }
